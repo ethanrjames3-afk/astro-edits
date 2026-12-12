@@ -47,6 +47,12 @@ with its release colour as the default. The 2022 Sagittarius A* layers are only 
 ## Telescope pages
 `telescopes/roman.html`, `webb.html`, `hubble.html` and `chandra.html` explain each telescope and how its images were made, with sources at the bottom.
 
+## Poster size
+On desktop computers with enough graphics memory, the download options include **Poster** (up to 8000 px on the long side).
+`data/poster/` holds one larger copy per image, made from the largest original the source publishes (`index.json` lists sizes);
+it is downloaded only when someone saves at Poster size, and rendered in 4096-px tiles. Images whose originals are not much
+larger than 4000 px (Milky Way centre, Chandra, two Webb images) have no poster version.
+
 ## Your edits
 Edits you make are artistic versions of these images. Please say so when you share them, and keep the image credit.
 

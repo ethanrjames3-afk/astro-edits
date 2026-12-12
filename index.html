@@ -112,7 +112,7 @@ h2 .ib{margin-left:6px;vertical-align:-3px;text-transform:none}
  <p class="note simple-only">Want black point, midtones and more? Switch to <b>Advanced</b>.</p>
  <div id="dl"><h2>4 · Download</h2>
  <div class="opt"><span>Shape</span><div class="seg" id="dshape"><button data-v="orig">Original</button><button data-v="16:9">Landscape</button><button data-v="9:16">Portrait</button><button data-v="1:1">Square</button><button data-v="view">What's on screen</button></div></div>
- <div class="opt"><span>Size</span><div class="seg" id="dsize"><button data-v="0">Full</button><button data-v="2000">Medium</button><button data-v="1080">Small</button></div></div>
+ <div class="opt"><span>Size</span><div class="seg" id="dsize"><button data-v="8000" id="poster" hidden title="8000 px, for prints">Poster</button><button data-v="0">Full</button><button data-v="2000">Medium</button><button data-v="1080">Small</button></div></div>
  <div class="opt"><span>Format</span><div class="seg" id="dfmt"><button data-v="jpg">JPG (smaller)</button><button data-v="png">PNG (best)</button></div></div>
  <p class="note" id="dinfo"></p>
  <div class="btns"><button class="main" id="save">Download</button><button id="share">Copy share link</button></div></div>
@@ -217,6 +217,10 @@ const gl=cv.getContext('webgl',{preserveDrawingBuffer:true,premultipliedAlpha:fa
 let prog=null,U={},texs=[],ready=false,raf=0;
 const small=!gl||gl.getParameter(gl.MAX_TEXTURE_SIZE)<4096||(navigator.deviceMemory&&navigator.deviceMemory<=4)||Math.min(screen.width,screen.height)<700;
 const TIER=small?'small':'full';
+// Poster (8000 px) needs a desktop-class GPU: big textures, a big drawing buffer, and plenty of memory
+const posterOK=!small&&gl.getParameter(gl.MAX_TEXTURE_SIZE)>=8192&&gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)>=8192&&gl.getParameter(gl.MAX_VIEWPORT_DIMS)[0]>=8192&&!(navigator.deviceMemory&&navigator.deviceMemory<8);
+let POSTER={};if(posterOK)fetch('data/poster/index.json').then(r=>r.ok?r.json():{}).then(j=>{POSTER=j||{};$('poster').hidden=false;syncDL()}).catch(()=>{});
+const hasPoster=()=>posterOK&&B&&POSTER[B.id];
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
 function makeProgram(b,files){
  const ti=f=>files.indexOf(f);let body='';
@@ -230,14 +234,14 @@ uniform float stars,flatk,sat,warm,bright,contrast;uniform float blk[${N}],wht[$
 void main(){vec3 c=vec3(0.);
 ${body}c*=bright;c=(c-.5)*contrast+.5;c.r*=1.+warm;c.b*=1.-warm;
 float L=dot(c,vec3(.299,.587,.114));c=mix(vec3(L),c,sat);gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
- const VS='attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}';
+ const VS='attribute vec2 p;uniform vec4 win;varying vec2 uv;void main(){uv=win.xy+vec2(p.x*.5+.5,.5-p.y*.5)*win.zw;gl_Position=vec4(p,0,1);}';
  if(prog)gl.deleteProgram(prog);
  prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));
  gl.useProgram(prog);
  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  const l=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
- U={};['stars','flatk','sat','warm','bright','contrast','blk','wht','mid','amt','col'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+ U={};['stars','flatk','sat','warm','bright','contrast','blk','wht','mid','amt','col','win'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));gl.uniform4f(U.win,0,0,1,1);
  files.forEach((f,i)=>gl.uniform1i(gl.getUniformLocation(prog,'t'+i),i));
 }
 function upload(imgs){texs.forEach(t=>gl.deleteTexture(t));texs=imgs.map((im,i)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
@@ -322,18 +326,40 @@ function cropBox(){const W=cv.width,H=cv.height;if(DL.shape==='orig')return{x:0,
  const vw=Math.max(1,x1-x0),vh=Math.max(1,y1-y0);if(DL.shape==='view')return{x:x0,y:y0,w:vw,h:vh};
  const[a,b]=DL.shape.split(':').map(Number),ar=a/b;let w,h;if(vw/vh>ar){h=vh;w=vh*ar}else{w=vw;h=vw/ar}
  return{x:x0+(vw-w)/2,y:y0+(vh-h)/2,w,h}}
-function outSize(c){const s=Math.min(1,(DL.size||1e9)/Math.max(c.w,c.h));return[Math.max(1,Math.round(c.w*s)),Math.max(1,Math.round(c.h*s))]}
+function posterK(){return DL.size===8000&&hasPoster()?POSTER[B.id][0]/cv.width:1}
+function outSize(c){const k=posterK(),cw=c.w*k,ch=c.h*k,s=Math.min(1,(DL.size||1e9)/Math.max(cw,ch));return[Math.max(1,Math.round(cw*s)),Math.max(1,Math.round(ch*s))]}
 function updFrame(){const f=$('frame');if(!ready||DL.shape==='orig'){f.hidden=true}else{const c=cropBox();f.hidden=false;
   Object.assign(f.style,{left:tx+c.x*z+'px',top:ty+c.y*z+'px',width:c.w*z+'px',height:c.h*z+'px'})}
  if(!ready)return;const c=cropBox(),[w,h]=outSize(c);
- $('dinfo').textContent=`Saves ${w} × ${h} px ${DL.fmt.toUpperCase()}.`+(DL.shape==='orig'?'':' Drag or zoom the picture to choose what goes inside the frame.')+(TIER==='small'&&!DL.size&&Math.max(B.w,B.h)>2048?' (Full size is 2048 px on this device.)':'')}
+ const pb=$('poster');if(pb){pb.disabled=posterOK&&!POSTER[B.id];pb.title=pb.disabled?'No larger version of this image':'8000 px, for prints'}
+ $('dinfo').textContent=`Saves ${w} × ${h} px ${DL.fmt.toUpperCase()}.`+(DL.size===8000?(hasPoster()?` Poster downloads an extra ${(POSTER[B.id][2]/1048576).toFixed(0)} MB first.`:' This image has no poster version, so it saves at full size.'):'')+(DL.shape==='orig'?'':' Drag or zoom the picture to choose what goes inside the frame.')+(TIER==='small'&&!DL.size&&Math.max(B.w,B.h)>2048?' (Full size is 2048 px on this device.)':'')}
 function syncDL(){for(const[id,k]of[['dshape','shape'],['dsize','size'],['dfmt','fmt']])document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(DL[k])===b.dataset.v));
  try{localStorage.setItem('remix:dl',JSON.stringify(DL))}catch(e){}updFrame()}
 for(const[id,k]of[['dshape','shape'],['dsize','size'],['dfmt','fmt']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;DL[k]=k==='size'?+b.dataset.v:b.dataset.v;syncDL()};
 syncDL();
-$('save').onclick=()=>{if(!ready)return;render(S);
- const c=cropBox(),[w,h]=outSize(c),o=document.createElement('canvas');o.width=w;o.height=h;
- const g=o.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(cv,c.x,c.y,c.w,c.h,0,0,w,h);
+let saving=false;
+async function posterRender(c){const id=B.id,[PW,PH]=POSTER[id],k=PW/cv.width,files=[...new Set(B.channels.flatMap(x=>[x.src,x.sl,x.bg].filter(Boolean)))],ti=files.indexOf(B.channels[0].src);
+ msg('Downloading the poster version…');
+ const im=await fetchImg(`data/poster/${id}.jpg`,(g,t)=>msg(`Downloading the poster version… ${(g/1048576).toFixed(0)}${t?' of '+(t/1048576).toFixed(0):''} MB`));
+ if(!ready||B.id!==id){im.close&&im.close();throw new Error('the image changed')}
+ msg('Rendering the poster…');
+ const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0+ti);gl.bindTexture(gl.TEXTURE_2D,tex);
+ for(const[a,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,v);
+ gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);im.close&&im.close();
+ const W0=cv.width,H0=cv.height,pc={x:c.x*k,y:c.y*k,w:c.w*k,h:c.h*k},[w,h]=outSize(c),sx=pc.w/w,sy=pc.h/h,T=4096;
+ const o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d');
+ try{for(let oy=0;oy<h;oy+=T)for(let ox=0;ox<w;ox+=T){const tw=Math.min(T,w-ox),th=Math.min(T,h-oy);cv.width=tw;cv.height=th;
+   if(gl.drawingBufferWidth<tw||gl.drawingBufferHeight<th)throw new Error('this device ran out of graphics memory');
+   gl.uniform4f(U.win,(pc.x+ox*sx)/PW,(pc.y+oy*sy)/PH,tw*sx/PW,th*sy/PH);render(S);
+   if(gl.getError()===gl.OUT_OF_MEMORY)throw new Error('this device ran out of graphics memory');
+   g.drawImage(cv,0,0,tw,th,ox,oy,tw,th)}
+  return o}
+ finally{cv.width=W0;cv.height=H0;gl.uniform4f(U.win,0,0,1,1);gl.deleteTexture(tex);gl.activeTexture(gl.TEXTURE0+ti);gl.bindTexture(gl.TEXTURE_2D,texs[ti]);render(S)}}
+$('save').onclick=async()=>{if(!ready||saving)return;render(S);
+ const c=cropBox(),[w,h]=outSize(c);let o;
+ if(posterK()!==1){saving=true;$('save').disabled=true;try{o=await posterRender(c)}catch(e){msg('Could not make the poster: '+e.message+'. Try Full size.');return}finally{saving=false;$('save').disabled=false}}
+ else{o=document.createElement('canvas');o.width=w;o.height=h;
+ const g=o.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(cv,c.x,c.y,c.w,c.h,0,0,w,h)}
  const png=DL.fmt==='png';msg('Preparing your image…');
  o.toBlob(b=>{if(!b){msg('Could not create the image.');return}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`astro-edits-${B.id}-${w}x${h}.${png?'png':'jpg'}`;document.body.appendChild(a);a.click();a.remove();
