@@ -1,6 +1,6 @@
 # Astro Edits
 
-Live at https://astroedits.com. Pick a famous image from the Roman, Webb, Hubble or Chandra space telescopes, recolour it with simple sliders, and download your own version.
+Live at https://astroedits.com. Pick a famous image from the Roman, Webb, Hubble, Euclid or Chandra space telescopes, recolour it with simple sliders, and download your own version.
 Everything runs in the browser (WebGL); nothing is uploaded.
 
 ## Starting points
@@ -30,6 +30,11 @@ and listed in `bases.json`. The site serves copies resized to 4000 px and 2048 p
 | Hubble | Sombrero Galaxy (opo0328a) | NASA/ESA and The Hubble Heritage Team (STScI/AURA) |
 | Hubble | Bubble Nebula (heic1608a) | NASA, ESA, Hubble Heritage Team |
 
+### Euclid
+Nine release images from ESA's Euclid mission (esa.int): Horsehead Nebula, Messier 78, Perseus Cluster, IC 342, NGC 6744,
+Dorado Group, NGC 6397, NGC 6822 and Abell 2390. Credit: ESA/Euclid/Euclid Consortium/NASA, image processing by
+J.-C. Cuillandre (CEA Paris-Saclay), G. Anselmi. Licence CC BY-SA 3.0 IGO: edits that people share must keep the credit and the same licence.
+
 ### Chandra
 Five fields from NASA's Chandra X-ray Observatory photo album (chandra.harvard.edu/photo). The Chandra X-ray Center asserts no
 copyright on NASA material; only images whose credits are all NASA are used. Two starting points (Sagittarius A* 2022 and the
@@ -45,7 +50,7 @@ with its release colour as the default. The 2022 Sagittarius A* layers are only 
 | Crab Nebula (and its layers) | 2018/crab | X-ray: NASA/CXC/SAO; Optical: NASA/STScI; Infrared: NASA-JPL-Caltech |
 
 ## Telescope pages
-`telescopes/roman.html`, `webb.html`, `hubble.html` and `chandra.html` explain each telescope and how its images were made, with sources at the bottom.
+`telescopes/roman.html`, `webb.html`, `hubble.html`, `euclid.html` and `chandra.html` explain each telescope and how its images were made, with sources at the bottom.
 
 ## Poster size
 On desktop computers with enough graphics memory, the download options include **Poster** (up to 8000 px on the long side).
@@ -56,7 +61,7 @@ larger than 4000 px (Milky Way centre, Chandra, two Webb images) have no poster 
 ## Your edits
 Edits you make are artistic versions of these images. Please say so when you share them, and keep the image credit.
 
-An independent, unofficial hobby project; not affiliated with or endorsed by NASA, ESA, CSA, STScI or the Chandra X-ray Center.
+An independent, unofficial hobby project; not affiliated with or endorsed by NASA, ESA, CSA, STScI, the Euclid Consortium or the Chandra X-ray Center.
 
 ## Adding an image
 Each starting point is an entry in `bases.json`: a list of channels (image file, colour component, optional star-reduced copy,

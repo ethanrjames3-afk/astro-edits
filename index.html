@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Astro Edits: recolour Roman, Webb, Hubble and Chandra space telescope images</title>
-<meta name="description" content="Pick a famous image from the Roman, Webb, Hubble or Chandra space telescopes, recolour it with simple sliders, and download your own version. Runs in your browser; nothing is uploaded.">
+<title>Astro Edits: recolour Roman, Webb, Hubble, Euclid and Chandra space telescope images</title>
+<meta name="description" content="Pick a famous image from the Roman, Webb, Hubble, Euclid or Chandra space telescopes, recolour it with simple sliders, and download your own version. Runs in your browser; nothing is uploaded.">
 <meta name="theme-color" content="#05060a">
 <style>
 :root{color-scheme:dark;--bg:#05060a;--s1:#0c0e16;--s2:#121521;--s3:#1b1f2e;--s4:#252a3c;--line:#1f2333;--line2:#2c3246;--ink:#eef0f7;--mute:#9aa0b7;--dim:#6c7290;--acc:#ffb54d;--acc2:#ff8a4d;--on:#1a1205;--r:16px}
@@ -223,7 +223,7 @@ aside.simple .chh input[type=color]{width:26px;height:26px}
  <div class="foot">
   <p class="note" id="credit"></p>
   <details><summary>About this site</summary>
-   <p class="note">An independent, unofficial hobby project; not affiliated with or endorsed by NASA, ESA, CSA, STScI or the Chandra X-ray Center. Roman images are NASA releases, used under NASA's media guidelines. Webb and Hubble images come from ESA/Webb and ESA/Hubble under the CC BY 4.0 licence. Chandra images come from NASA's Chandra X-ray Center, which asserts no copyright on them; each image's credit is shown above. Learn about each telescope: <a href="telescopes/roman.html">Roman</a>, <a href="telescopes/webb.html">Webb</a>, <a href="telescopes/hubble.html">Hubble</a>, <a href="telescopes/chandra.html">Chandra</a>. Your edits are your own artistic versions of these images, so please say so when you share them and keep the image credit.</p>
+   <p class="note">An independent, unofficial hobby project; not affiliated with or endorsed by NASA, ESA, CSA, STScI, the Euclid Consortium or the Chandra X-ray Center. Roman images are NASA releases, used under NASA's media guidelines. Webb and Hubble images come from ESA/Webb and ESA/Hubble under the CC BY 4.0 licence. Euclid images come from ESA under the CC BY-SA 3.0 IGO licence, so edits of them that you share must carry the same licence. Chandra images come from NASA's Chandra X-ray Center, which asserts no copyright on them; each image's credit is shown above. Learn about each telescope: <a href="telescopes/roman.html">Roman</a>, <a href="telescopes/webb.html">Webb</a>, <a href="telescopes/hubble.html">Hubble</a>, <a href="telescopes/euclid.html">Euclid</a>, <a href="telescopes/chandra.html">Chandra</a>. Your edits are your own artistic versions of these images, so please say so when you share them and keep the image credit.</p>
   </details>
  </div>
 </aside>
@@ -235,7 +235,7 @@ const $=id=>document.getElementById(id);
 const clone=o=>JSON.parse(JSON.stringify(o));
 let msgT=0;const msg=t=>{$('msg').textContent=t;clearTimeout(msgT);if(t)msgT=setTimeout(()=>$('msg').textContent='',/Downloading|Rendering|Preparing/.test(t)?60000:7000)};
 let M,B,S,START,hist=[],TEL='roman';
-const TELS={roman:'Roman',webb:'Webb',hubble:'Hubble',chandra:'Chandra'},TELFULL={roman:'Roman Space Telescope',webb:'James Webb Space Telescope',hubble:'Hubble Space Telescope',chandra:'Chandra X-ray Observatory'};
+const TELS={roman:'Roman',webb:'Webb',hubble:'Hubble',euclid:'Euclid',chandra:'Chandra'},TELFULL={roman:'Roman Space Telescope',webb:'James Webb Space Telescope',hubble:'Hubble Space Telescope',euclid:'Euclid space telescope',chandra:'Chandra X-ray Observatory'};
 const GL=[['stars','Stars',0,1.5,0.01],['flat','Even out sky',0,1.5,0.01],['sat','Saturation',0,3,0.01],['warm','Warmth',-0.6,0.6,0.01],['bright','Brightness',0.3,3,0.01],['contrast','Contrast',0.5,2.5,0.01]];
 const PC=[['blk','Black',0,0.6,0.005],['wht','White',0.2,1.5,0.005],['mid','Midtones',0.3,3,0.01],['amt','Strength',0,2.5,0.01]];
 
@@ -481,7 +481,7 @@ $('save').onclick=async()=>{if(!ready||saving)return;render(S);
  const png=DL.fmt==='png';msg('Preparing your image…');
  o.toBlob(b=>{if(!b){msg('Could not create the image.');return}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`astro-edits-${B.id}-${w}x${h}.${png?'png':'jpg'}`;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),10000);msg(`Downloaded ${w} × ${h} px (${(b.size/1048576).toFixed(1)} MB). Please keep the credit: ${B.credit.split(/[;.] /)[0]}.`)},png?'image/png':'image/jpeg',0.95)};
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);msg(`Downloaded ${w} × ${h} px (${(b.size/1048576).toFixed(1)} MB). Please keep the credit: ${B.credit.split(/; |\. (?=Licen|Official|Original|Release|NASA material)/)[0]}.`+(B.telescope==='euclid'?' If you share it, use the CC BY-SA 3.0 IGO licence.':''))},png?'image/png':'image/jpeg',0.95)};
 const r3=o=>JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='number'?Math.round(v*1000)/1000:v));
 const enc=s=>btoa(unescape(encodeURIComponent(JSON.stringify(r3(s))))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
@@ -491,7 +491,7 @@ $('share').onclick=async()=>{if(!B)return;const url=location.href.split('#')[0]+
 // ---------- quick tour (first visit; ? button replays it) ----------
 const TOUR=[
  ['#view','Welcome to Astro Edits','This is a real image from a space telescope. Scroll or pinch to zoom, and drag to look around.'],
- ['#tels','Pick an image','Choose a telescope here (Roman, Webb, Hubble, or Chandra, which sees X-rays and black holes), then one of its images in the strip under the picture.'],
+ ['#tels','Pick an image','Choose a telescope here (Roman, Webb, Hubble, Euclid, or Chandra, which sees X-rays and black holes), then one of its images in the strip under the picture.'],
  ['#looks','Try a look','One click recolours the whole picture. Press “Surprise me” for random colours.'],
  ['#glob','Fine-tune','Start with three sliders. Tap the little i next to any slider to see what it does. Switch to Advanced for every control.'],
  ['#tools','Changed your mind?','Undo steps back one change (or press Ctrl+Z). Start over returns to the original. Hold “Hold to compare” on the picture to peek at the original.'],

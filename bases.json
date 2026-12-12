@@ -853,6 +853,303 @@
      }
     ]
    }
+  },
+  {
+   "id": "euclid_horsehead",
+   "telescope": "euclid",
+   "field": "Horsehead Nebula",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "euclid_horsehead.jpg",
+     "c": "r",
+     "sl": "euclid_horsehead_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "euclid_horsehead.jpg",
+     "c": "g",
+     "sl": "euclid_horsehead_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "euclid_horsehead.jpg",
+     "c": "b",
+     "sl": "euclid_horsehead_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre (CEA Paris-Saclay), G. Anselmi. Licence CC BY-SA 3.0 IGO, so if you share your edit, share it under the same licence. Original: https://www.esa.int/media/euclid-s-view-of-the-horsehead-nebula-en-378059",
+   "note": "The official colour image, made from Euclid's visible-light camera and its near-infrared filters. Its red, green and blue are already mixes, so the channels are named by colour."
+  },
+  {
+   "id": "euclid_m78",
+   "telescope": "euclid",
+   "field": "Messier 78",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "euclid_m78.jpg",
+     "c": "r",
+     "sl": "euclid_m78_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "euclid_m78.jpg",
+     "c": "g",
+     "sl": "euclid_m78_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "euclid_m78.jpg",
+     "c": "b",
+     "sl": "euclid_m78_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre (CEA Paris-Saclay), G. Anselmi. Licence CC BY-SA 3.0 IGO, so if you share your edit, share it under the same licence. Original: https://www.esa.int/media/euclid-s-new-image-of-star-forming-region-messier-78-en-378152",
+   "note": "The official colour image, made from Euclid's visible-light camera and its near-infrared filters. Its red, green and blue are already mixes, so the channels are named by colour."
+  },
+  {
+   "id": "euclid_perseus",
+   "telescope": "euclid",
+   "field": "Perseus Cluster",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "euclid_perseus.jpg",
+     "c": "r",
+     "sl": "euclid_perseus_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "euclid_perseus.jpg",
+     "c": "g",
+     "sl": "euclid_perseus_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "euclid_perseus.jpg",
+     "c": "b",
+     "sl": "euclid_perseus_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre (CEA Paris-Saclay), G. Anselmi. Licence CC BY-SA 3.0 IGO, so if you share your edit, share it under the same licence. Original: https://www.esa.int/media/euclid-s-view-of-the-perseus-cluster-of-galaxies-en-378044",
+   "note": "The official colour image, made from Euclid's visible-light camera and its near-infrared filters. Its red, green and blue are already mixes, so the channels are named by colour."
+  },
+  {
+   "id": "euclid_ic342",
+   "telescope": "euclid",
+   "field": "Hidden Galaxy (IC 342)",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "euclid_ic342.jpg",
+     "c": "r",
+     "sl": "euclid_ic342_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "euclid_ic342.jpg",
+     "c": "g",
+     "sl": "euclid_ic342_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "euclid_ic342.jpg",
+     "c": "b",
+     "sl": "euclid_ic342_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre (CEA Paris-Saclay), G. Anselmi. Licence CC BY-SA 3.0 IGO, so if you share your edit, share it under the same licence. Original: https://www.esa.int/media/euclid-s-view-of-spiral-galaxy-ic-342-en-378047",
+   "note": "The official colour image, made from Euclid's visible-light camera and its near-infrared filters. Its red, green and blue are already mixes, so the channels are named by colour."
+  },
+  {
+   "id": "euclid_ngc6744",
+   "telescope": "euclid",
+   "field": "Spiral galaxy NGC 6744",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "euclid_ngc6744.jpg",
+     "c": "r",
+     "sl": "euclid_ngc6744_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "euclid_ngc6744.jpg",
+     "c": "g",
+     "sl": "euclid_ngc6744_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "euclid_ngc6744.jpg",
+     "c": "b",
+     "sl": "euclid_ngc6744_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre (CEA Paris-Saclay), G. Anselmi. Licence CC BY-SA 3.0 IGO, so if you share your edit, share it under the same licence. Original: https://www.esa.int/media/euclid-s-new-image-of-spiral-galaxy-ngc-6744-en-378167",
+   "note": "The official colour image, made from Euclid's visible-light camera and its near-infrared filters. Its red, green and blue are already mixes, so the channels are named by colour."
+  },
+  {
+   "id": "euclid_dorado",
+   "telescope": "euclid",
+   "field": "Dorado Group",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "euclid_dorado.jpg",
+     "c": "r",
+     "sl": "euclid_dorado_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "euclid_dorado.jpg",
+     "c": "g",
+     "sl": "euclid_dorado_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "euclid_dorado.jpg",
+     "c": "b",
+     "sl": "euclid_dorado_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre (CEA Paris-Saclay), G. Anselmi. Licence CC BY-SA 3.0 IGO, so if you share your edit, share it under the same licence. Original: https://www.esa.int/media/euclid-s-new-image-of-the-dorado-group-of-galaxies-en-378161",
+   "note": "The official colour image, made from Euclid's visible-light camera and its near-infrared filters. Its red, green and blue are already mixes, so the channels are named by colour."
+  },
+  {
+   "id": "euclid_ngc6397",
+   "telescope": "euclid",
+   "field": "Globular cluster NGC 6397",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "euclid_ngc6397.jpg",
+     "c": "r",
+     "sl": "euclid_ngc6397_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "euclid_ngc6397.jpg",
+     "c": "g",
+     "sl": "euclid_ngc6397_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "euclid_ngc6397.jpg",
+     "c": "b",
+     "sl": "euclid_ngc6397_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre (CEA Paris-Saclay), G. Anselmi. Licence CC BY-SA 3.0 IGO, so if you share your edit, share it under the same licence. Original: https://www.esa.int/media/euclid-s-view-of-globular-cluster-ngc-6397-en-378056",
+   "note": "The official colour image, made from Euclid's visible-light camera and its near-infrared filters. Its red, green and blue are already mixes, so the channels are named by colour."
+  },
+  {
+   "id": "euclid_ngc6822",
+   "telescope": "euclid",
+   "field": "Barnard's Galaxy (NGC 6822)",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "euclid_ngc6822.jpg",
+     "c": "r",
+     "sl": "euclid_ngc6822_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "euclid_ngc6822.jpg",
+     "c": "g",
+     "sl": "euclid_ngc6822_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "euclid_ngc6822.jpg",
+     "c": "b",
+     "sl": "euclid_ngc6822_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre (CEA Paris-Saclay), G. Anselmi. Licence CC BY-SA 3.0 IGO, so if you share your edit, share it under the same licence. Original: https://www.esa.int/media/euclid-s-view-of-irregular-galaxy-ngc-6822-en-378053",
+   "note": "The official colour image, made from Euclid's visible-light camera and its near-infrared filters. Its red, green and blue are already mixes, so the channels are named by colour."
+  },
+  {
+   "id": "euclid_abell2390",
+   "telescope": "euclid",
+   "field": "Abell 2390",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "euclid_abell2390.jpg",
+     "c": "r",
+     "sl": "euclid_abell2390_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "euclid_abell2390.jpg",
+     "c": "g",
+     "sl": "euclid_abell2390_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "euclid_abell2390.jpg",
+     "c": "b",
+     "sl": "euclid_abell2390_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre (CEA Paris-Saclay), G. Anselmi. Licence CC BY-SA 3.0 IGO, so if you share your edit, share it under the same licence. Original: https://www.esa.int/media/euclid-s-new-image-of-galaxy-cluster-abell-2390-en-378140",
+   "note": "The official colour image, made from Euclid's visible-light camera and its near-infrared filters. Its red, green and blue are already mixes, so the channels are named by colour."
   }
  ]
 }
