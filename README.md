@@ -8,9 +8,7 @@ Everything runs in the browser (WebGL); nothing is uploaded.
 - **NASA release images** of six fields: Carina Nebula Complex, Large Magellanic Cloud, Orion Nebula, Fornax A, Abell 3128, Milky Way centre.
   Image credit: **NASA, STScI, Caltech/IPAC**. Official releases: https://science.nasa.gov/mission/roman-space-telescope/first-images/
   The site serves copies resized to 4000 px (and 2048 px for phones), plus star-reduced copies made for the "Stars" slider.
-- **Roman filters (Carina)**: one grey layer per filter (F213, F129, F062), assembled for this site from the public archive's
-  quick-look preview images of program 1059 (all 536 tiles). Edited: tiles brightness-matched, rotated and cropped. Areas with no data
-  in a filter are left black, not filled. Lower quality than the full science data.
+
 
 ### Webb and Hubble
 Six release images from each, from ESA/Webb (esawebb.org) and ESA/Hubble (esahubble.org), used under the

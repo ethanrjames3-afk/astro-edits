@@ -120,7 +120,6 @@ h2 .ib{margin-left:6px;vertical-align:-3px;text-transform:none}
  <p class="note" id="credit"></p>
  <details><summary>About this site</summary>
   <p class="note">An independent, unofficial hobby project; not affiliated with or endorsed by NASA, ESA, CSA, STScI or the Chandra X-ray Center. Roman images are NASA releases, used under NASA's media guidelines. Webb and Hubble images come from ESA/Webb and ESA/Hubble under the CC BY 4.0 licence. Chandra images come from NASA's Chandra X-ray Center, which asserts no copyright on them; each image's credit is shown under the controls. Learn about each telescope: <a href="telescopes/roman.html">Roman</a>, <a href="telescopes/webb.html">Webb</a>, <a href="telescopes/hubble.html">Hubble</a>, <a href="telescopes/chandra.html">Chandra</a>. Your edits are your own artistic versions of these images, so please say so when you share them and keep the image credit.</p>
-  <p class="note">The “Roman filters” starting point was assembled for this site from the archive's quick-look preview images. It is edited (tiles matched, rotated, cropped) and is lower quality than the full science data.</p>
  </details>
 </aside>
 </main>
@@ -169,7 +168,6 @@ const INFO={
  amt:'How much this channel adds to the picture. 0 switches it off; above 1 boosts it.',
  colours:'The picture is built from separate layers called channels. Click a swatch to choose the colour each one is shown in.'
 };
-const INFO_FILTERS='Each channel here is one Roman filter, a different wavelength of light (in micrometres, µm). The longer wavelengths (bigger numbers) see through more dust. Click a swatch to choose the colour each filter is shown in.';
 const SIMPLE=['bright','sat','stars'];
 function rowH(id,l,mn,mx,st,cls,key){return `<div class="${cls||''}"><div class="row"><div class="lc"><label for="${id}">${l}</label><button class="ib" data-i="${id}" data-k="${key}" aria-expanded="false" aria-label="What does ${l} do?">i</button></div><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}"><output id="${id}_o"></output></div><div class="tip" id="tip_${id}" hidden></div></div>`}
 function buildControls(){
@@ -185,7 +183,7 @@ function setMode(m){MODE=m;document.querySelector('aside').classList.toggle('sim
  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));try{localStorage.setItem('remix:mode',m)}catch(e){}}
 document.querySelector('aside').addEventListener('click',e=>{const b=e.target.closest('.ib[data-i]');if(!b)return;
  const tip=$('tip_'+b.dataset.i),open=b.getAttribute('aria-expanded')!=='true';
- tip.textContent=b.dataset.i==='colours'?(B&&B.id==='carina_filters'?INFO_FILTERS:INFO.colours):INFO[b.dataset.k];
+ tip.textContent=b.dataset.i==='colours'?INFO.colours:INFO[b.dataset.k];
  tip.hidden=!open;b.setAttribute('aria-expanded',open)});
 $('mode').onclick=e=>{const t=e.target.closest('button');if(t)setMode(t.dataset.m)};
 setMode(MODE);

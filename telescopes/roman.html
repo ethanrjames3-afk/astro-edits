@@ -50,7 +50,7 @@
 
 <h2 id="colour">Where the colour comes from</h2>
 <p>Every Roman image starts as a set of black-and-white pictures, one per filter. To make a colour picture, each filter is given a colour, usually by wavelength order: the longest wavelength becomes red, the middle one green and the shortest blue. Then the layers are added together. Because infrared is invisible, these are <b>representative colours</b>: they follow the order of the wavelengths, not what your eye would see.</p>
-<p>That is exactly what Roman Remix lets you do. With the <b>Roman filters</b> starting point for Carina, you choose the colour for each filter yourself. The <b>NASA release</b> starting points are NASA's finished colour images, in which several filters are already mixed into red, green and blue, so there you're recolouring their mix.</p>
+<p>The Roman images on Astro Edits are NASA's finished colour images, in which several filters are already mixed into red, green and blue, so when you edit them you're recolouring that mix.</p>
 
 <h2 id="images">The images on this site</h2>
 <p class="mute">All six were released on 7 December 2026 as Roman's first images.</p>
@@ -81,13 +81,13 @@ const kind=f=>f[2]<=0.77?'visible light, blue-green to red':f[1]<1?'near-infrare
 document.getElementById('ftable').innerHTML=F.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}–${f[2]}</td><td>${f[3].toFixed(3)}</td><td>${kind(f)}</td></tr>`).join('');
 // image cards (facts from NASA's first-images release)
 const C=[
- ['nasa_carina','Carina Nebula Complex','A star-forming region about 19,000 square light-years across. The full image has more than a billion pixels, and Roman took it in 9 hours.','carina_filters'],
+ ['nasa_carina','Carina Nebula Complex','A star-forming region about 19,000 square light-years across. The full image has more than a billion pixels, and Roman took it in 9 hours.'],
  ['nasa_lmc','Large Magellanic Cloud','The core of a small galaxy that orbits our own. Roman spent about 28 hours on it with all eight filters, recording 10 to 15 million stars (2.5 terabytes of data).'],
  ['nasa_orion','Orion Nebula','The nearest big star nursery to Earth. Eight camera fields stitched together, taken in 10 hours.'],
  ['nasa_fornax','Fornax A','A giant galaxy about 65 million light-years away, caught in a single camera frame over 9 hours. Other telescopes would need more than 100 pictures over more than a month.'],
  ['nasa_abell3128','Abell 3128','A cluster of a few hundred galaxies about 800 million light-years away, with hundreds of thousands of more distant galaxies behind it.'],
  ['nasa_galcenter','Milky Way centre','Looking toward the crowded heart of our galaxy: 28 camera fields and about 300 million stars.']];
-document.getElementById('cards').innerHTML=C.map(c=>`<article class="card"><img src="../data/thumb/${c[0]}.jpg" alt="" loading="lazy"><div><h3>${c[1]}</h3><p>${c[2]}</p>${c[3]?'<p class="note">Also on this site as separate F213, F129 and F062 filter layers (the “Roman filters” starting point).</p>':''}<a class="btn" href="../#${c[0]}">Remix this image</a></div></article>`).join('');
+document.getElementById('cards').innerHTML=C.map(c=>`<article class="card"><img src="../data/thumb/${c[0]}.jpg" alt="" loading="lazy"><div><h3>${c[1]}</h3><p>${c[2]}</p><a class="btn" href="../#${c[0]}">Remix this image</a></div></article>`).join('');
 </script>
 </body>
 </html>
