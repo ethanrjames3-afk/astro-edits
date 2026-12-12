@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Roman Space Telescope: how these pictures were taken · Roman Remix</title>
+<meta name="description" content="What NASA's Nancy Grace Roman Space Telescope is, how its camera and filters work, and the story behind each image you can remix.">
+<style>
+:root{color-scheme:dark;--bg:#07080d;--panel:#10121b;--line:#262a3b;--ink:#eceef6;--mute:#9da3b9;--acc:#ffb54d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:#c9d2ff}
+header.top{position:sticky;top:0;z-index:5;background:#07080de6;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top div{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header.top a.home{font-weight:700;color:var(--ink);text-decoration:none}
+header.top nav{display:flex;gap:14px;font-size:14px;flex-wrap:wrap}
+header.top nav a{color:var(--mute);text-decoration:none}header.top nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--acc);color:#1a1205;font-weight:600;text-decoration:none;border-radius:8px;padding:8px 14px;font-size:14px}
+main{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:28px}
+.hero img{width:100%;border-radius:12px;display:block}
+h1{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0 0 10px}
+.lede{font-size:18px;color:#d5d9e6;margin:0 0 14px}
+h2{font-size:24px;margin:44px 0 10px}
+h3{font-size:18px;margin:22px 0 6px}
+p{max-width:70ch}
+.mute{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:13px;color:var(--mute)}
+/* filter chart */
+.fchart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 10px;margin:14px 0}
+.frow{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:10px;min-height:30px}
+.frow .nm{font-size:14px;font-variant-numeric:tabular-nums}
+.frow .nm small{color:var(--mute)}
+.track{position:relative;height:16px;background:#171a26;border-radius:4px}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:4px;background:var(--c)}
+.axis{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;margin-top:6px}
+.ticks{position:relative;height:30px;font-size:12px;color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.band{position:absolute;top:-6px;height:4px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{color:var(--mute);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.card div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0}
+.card p{margin:0;font-size:14px;color:#cfd3e2}
+.card a.btn{align-self:flex-start;margin-top:auto}
+.note{font-size:13px;color:var(--mute)}
+.callout{background:#151827;border-left:3px solid var(--acc);border-radius:6px;padding:10px 14px;margin:14px 0}
+ol.src{font-size:13px;color:var(--mute);padding-left:20px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.frow,.axis{grid-template-columns:78px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div><a class="home" href="../">← Roman Remix</a><nav aria-label="Telescopes"><a href="#overview">Overview</a><a href="#camera">The camera</a><a href="#filters">Filters</a><a href="#colour">Where colour comes from</a><a href="#images">The images</a></nav></div></header>
+<main>
+<section class="hero" id="overview">
+ <div>
+  <h1>The Nancy Grace Roman Space Telescope</h1>
+  <p class="lede">NASA's newest space telescope. It has a mirror as large as Hubble's but a camera that sees about 200 times more sky at once, so it can photograph huge regions of space in sharp detail.</p>
+  <a class="btn" href="../">Remix its images</a>
+ </div>
+ <img src="../data/thumb/nasa_carina.jpg" alt="Roman's image of the Carina Nebula Complex: glowing clouds of gas and dust full of stars.">
+</section>
+
+<div class="stats">
+ <div class="stat"><b>2.4 m</b><span>primary mirror (same size as Hubble's)</span></div>
+ <div class="stat"><b>300 MP</b><span>Wide Field Instrument camera</span></div>
+ <div class="stat"><b>0.28 deg²</b><span>sky in a single shot</span></div>
+ <div class="stat"><b>0.48–2.3 µm</b><span>from red light to infrared</span></div>
+ <div class="stat"><b>L2</b><span>about 1.5 million km (1 million miles) from Earth</span></div>
+ <div class="stat"><b>30 Aug 2026</b><span>launch on a Falcon Heavy</span></div>
+</div>
+
+<p>Roman launched on 30 August 2026 from Kennedy Space Center and works from the Sun–Earth L2 point, a stable spot beyond the Moon's orbit where the Sun, Earth and Moon all stay behind the telescope. Its planned mission is about five years, with a goal of ten. It is named after Nancy Grace Roman, the astronomer who led NASA's early astronomy programme.</p>
+<p>Roman carries two instruments. The <b>Wide Field Instrument</b> took every image on this site. The <b>Coronagraph Instrument</b> is a technology test: masks, prisms and self-adjusting mirrors block a star's glare so the faint planets beside it can be photographed directly. NASA expects it to do 100 to 1,000 times better than earlier coronagraphs.</p>
+
+<h2 id="camera">The camera: the Wide Field Instrument</h2>
+<p>The camera is a grid of <b>18 detectors</b>, each 4096 × 4096 pixels (Teledyne H4RG-10 infrared sensors), for about <b>300 million pixels</b> in total. Each pixel sees 0.11 arcseconds of sky, about the width of a coin seen from 40 km away.</p>
+<p>Together the detectors cover <b>0.8° × 0.4°</b>, 0.281 square degrees of sky not counting the small gaps between them. That's more than the full Moon covers, and about 200 times the area of Hubble's infrared camera (WFC3/IR).</p>
+<div class="callout">Look closely at the edges of the images here. The ragged, stepped outline comes from that grid of 18 detectors. Each “tile” of a big mosaic is one pointing of the camera, and the edges show where the tiles end.</div>
+
+<h2 id="filters">The filters</h2>
+<p>The detectors record only brightness, not colour. To see different wavelengths, Roman puts a filter in front of the camera; the number in each name is the centre wavelength in hundredths of a micrometre (F062 = 0.62 µm). It has eight imaging filters, plus a grism and a prism that spread light into spectra.</p>
+<div class="fchart" role="img" aria-label="Chart of Roman's eight imaging filters by wavelength, from F062 at 0.48 to 0.76 micrometres up to F213 at 1.95 to 2.30 micrometres; F146 is a wide filter spanning 0.93 to 2.0 micrometres.">
+ <div id="frows"></div>
+ <div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
+</div>
+<p class="note">Below about 0.75 µm is light your eyes can see (red, at the long end). Everything above it is infrared, which passes through dust that hides stars from ordinary cameras. That's why Roman can see newborn stars inside dark clouds.</p>
+<table>
+ <thead><tr><th>Filter</th><th>Range (µm)</th><th>Centre (µm)</th><th>What kind of light</th></tr></thead>
+ <tbody id="ftable"></tbody>
+</table>
+
+<h2 id="colour">Where the colour comes from</h2>
+<p>Every Roman image starts as a set of black-and-white pictures, one per filter. To make a colour picture, each filter is given a colour, usually by wavelength order: the longest wavelength becomes red, the middle one green and the shortest blue. Then the layers are added together. Because infrared is invisible, these are <b>representative colours</b>: they follow the order of the wavelengths, not what your eye would see.</p>
+<p>That is exactly what Roman Remix lets you do. With the <b>Roman filters</b> starting point for Carina, you choose the colour for each filter yourself. The <b>NASA release</b> starting points are NASA's finished colour images, in which several filters are already mixed into red, green and blue, so there you're recolouring their mix.</p>
+
+<h2 id="images">The images on this site</h2>
+<p class="mute">All six were released on 7 December 2026 as Roman's first images.</p>
+<div class="cards" id="cards"></div>
+
+<h2>Sources</h2>
+<ol class="src">
+ <li><a href="https://science.nasa.gov/mission/roman-space-telescope/observatory-technical/">NASA: Roman observatory technical details</a> (mirror, orbit, mission length)</li>
+ <li><a href="https://science.nasa.gov/mission/roman-space-telescope/wfi-technical/">NASA: Wide Field Instrument technical details</a> (detectors, pixel scale, field of view, filter table)</li>
+ <li><a href="https://roman-docs.stsci.edu/roman-instruments/the-wide-field-instrument/description-of-the-wfi">STScI Roman documentation: description of the WFI</a></li>
+ <li><a href="https://science.nasa.gov/mission/roman-space-telescope/coronagraph/">NASA: Roman Coronagraph Instrument</a></li>
+ <li><a href="https://science.nasa.gov/mission/roman-space-telescope/roman-launch/">NASA: Roman launch</a></li>
+ <li><a href="https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/">NASA: first images release, 7 December 2026</a> (per-image facts)</li>
+</ol>
+<p class="note">An independent, unofficial hobby site; not affiliated with NASA or STScI. Images: NASA, STScI, Caltech/IPAC.</p>
+</main>
+<script>
+// Filter ranges from NASA's WFI technical page (µm)
+const F=[['F062',0.48,0.76,0.620],['F087',0.76,0.977,0.869],['F106',0.927,1.192,1.060],['F129',1.131,1.454,1.293],
+ ['F158',1.380,1.774,1.577],['F184',1.683,2.000,1.842],['F213',1.95,2.30,2.125],['F146',0.927,2.000,1.464,'wide']];
+const lo=0.4,hi=2.4,pc=v=>100*(v-lo)/(hi-lo);
+// one warm ramp, light to dark as wavelength increases; the wide filter is neutral grey
+const seq=['#ffb54d','#f59f45','#e98840','#d9703e','#c65a3f','#ae4642','#943646'];
+document.getElementById('frows').innerHTML=F.map((f,i)=>`<div class="frow"><div class="nm">${f[0]}${f[4]?' <small>wide</small>':''}</div><div class="track"><div class="bar" style="--c:${f[4]?'#8f97b8':seq[i]};left:${pc(f[1])}%;width:${pc(f[2])-pc(f[1])}%" title="${f[0]}: ${f[1]}–${f[2]} µm"></div></div></div>`).join('');
+document.getElementById('ticks').innerHTML='<i class="band" style="left:'+pc(0.48)+'%;width:'+(pc(0.75)-pc(0.48))+'%;background:linear-gradient(90deg,#6aa0ff,#7dff8a,#ff5a2e)" title="visible light"></i>'+
+ [0.5,1,1.5,2].map(v=>`<span style="left:${pc(v)}%">${v} µm</span>`).join('')+'<span style="left:'+pc(0.615)+'%;top:14px">visible</span><span style="left:'+pc(1.6)+'%;top:14px">infrared →</span>';
+const kind=f=>f[2]<=0.77?'visible light, blue-green to red':f[1]<1?'near-infrared, just past what eyes see':f[4]?'very broad infrared, for the faintest objects':'infrared, sees through dust';
+document.getElementById('ftable').innerHTML=F.map(f=>`<tr><td>${f[0]}</td><td>${f[1]}–${f[2]}</td><td>${f[3].toFixed(3)}</td><td>${kind(f)}</td></tr>`).join('');
+// image cards (facts from NASA's first-images release)
+const C=[
+ ['nasa_carina','Carina Nebula Complex','A star-forming region about 19,000 square light-years across. The full image has more than a billion pixels, and Roman took it in 9 hours.','carina_filters'],
+ ['nasa_lmc','Large Magellanic Cloud','The core of a small galaxy that orbits our own. Roman spent about 28 hours on it with all eight filters, recording 10 to 15 million stars (2.5 terabytes of data).'],
+ ['nasa_orion','Orion Nebula','The nearest big star nursery to Earth. Eight camera fields stitched together, taken in 10 hours.'],
+ ['nasa_fornax','Fornax A','A giant galaxy about 65 million light-years away, caught in a single camera frame over 9 hours. Other telescopes would need more than 100 pictures over more than a month.'],
+ ['nasa_abell3128','Abell 3128','A cluster of a few hundred galaxies about 800 million light-years away, with hundreds of thousands of more distant galaxies behind it.'],
+ ['nasa_galcenter','Milky Way centre','Looking toward the crowded heart of our galaxy: 28 camera fields and about 300 million stars.']];
+document.getElementById('cards').innerHTML=C.map(c=>`<article class="card"><img src="../data/thumb/${c[0]}.jpg" alt="" loading="lazy"><div><h3>${c[1]}</h3><p>${c[2]}</p>${c[3]?'<p class="note">Also on this site as separate F213, F129 and F062 filter layers (the “Roman filters” starting point).</p>':''}<a class="btn" href="../#${c[0]}">Remix this image</a></div></article>`).join('');
+</script>
+</body>
+</html>
