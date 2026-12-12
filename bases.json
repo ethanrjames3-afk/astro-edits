@@ -1,0 +1,262 @@
+{
+ "bases": [
+  {
+   "id": "nasa_carina",
+   "field": "Carina Nebula Complex",
+   "label": "NASA release image",
+   "w": 4000,
+   "h": 2487,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "nasa_carina.jpg",
+     "c": "r",
+     "sl": "nasa_carina_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "nasa_carina.jpg",
+     "c": "g",
+     "sl": "nasa_carina_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "nasa_carina.jpg",
+     "c": "b",
+     "sl": "nasa_carina_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/carina-nebula-complex/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "nasa_lmc",
+   "field": "Large Magellanic Cloud",
+   "label": "NASA release image",
+   "w": 4000,
+   "h": 2389,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "nasa_lmc.jpg",
+     "c": "r",
+     "sl": "nasa_lmc_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "nasa_lmc.jpg",
+     "c": "g",
+     "sl": "nasa_lmc_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "nasa_lmc.jpg",
+     "c": "b",
+     "sl": "nasa_lmc_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/large-magellanic-cloud/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "nasa_orion",
+   "field": "Orion Nebula",
+   "label": "NASA release image",
+   "w": 3826,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "nasa_orion.jpg",
+     "c": "r",
+     "sl": "nasa_orion_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "nasa_orion.jpg",
+     "c": "g",
+     "sl": "nasa_orion_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "nasa_orion.jpg",
+     "c": "b",
+     "sl": "nasa_orion_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/orion-nebula/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "nasa_fornax",
+   "field": "Fornax A",
+   "label": "NASA release image",
+   "w": 4000,
+   "h": 2643,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "nasa_fornax.jpg",
+     "c": "r",
+     "sl": "nasa_fornax_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "nasa_fornax.jpg",
+     "c": "g",
+     "sl": "nasa_fornax_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "nasa_fornax.jpg",
+     "c": "b",
+     "sl": "nasa_fornax_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/fornax-a/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "nasa_abell3128",
+   "field": "Abell 3128",
+   "label": "NASA release image",
+   "w": 4000,
+   "h": 2710,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "nasa_abell3128.jpg",
+     "c": "r",
+     "sl": "nasa_abell3128_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "nasa_abell3128.jpg",
+     "c": "g",
+     "sl": "nasa_abell3128_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "nasa_abell3128.jpg",
+     "c": "b",
+     "sl": "nasa_abell3128_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, Caltech/IPAC, STScI; image processing credits on the official release page: https://science.nasa.gov/asset/roman/abell-3128/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "nasa_galcenter",
+   "field": "Milky Way centre",
+   "label": "NASA release image",
+   "w": 3617,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "nasa_galcenter.jpg",
+     "c": "r",
+     "sl": "nasa_galcenter_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "nasa_galcenter.jpg",
+     "c": "g",
+     "sl": "nasa_galcenter_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "nasa_galcenter.jpg",
+     "c": "b",
+     "sl": "nasa_galcenter_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/galactic-center/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "carina_filters",
+   "field": "Carina Nebula Complex",
+   "label": "Roman filters (our preview mosaic)",
+   "w": 4000,
+   "h": 2816,
+   "channels": [
+    {
+     "name": "F213 (2.13 µm)",
+     "src": "carina_f213.jpg",
+     "c": "r",
+     "sl": "carina_f213_sl.jpg",
+     "color": "#ff3b1f",
+     "bg": "carina_bg.png",
+     "bgc": "r",
+     "bgmed": 0.1333
+    },
+    {
+     "name": "F129 (1.29 µm)",
+     "src": "carina_f129.jpg",
+     "c": "r",
+     "sl": "carina_f129_sl.jpg",
+     "color": "#3bff6a",
+     "bg": "carina_bg.png",
+     "bgc": "g",
+     "bgmed": 0.1804
+    },
+    {
+     "name": "F062 (0.62 µm)",
+     "src": "carina_f062.jpg",
+     "c": "r",
+     "sl": "carina_f062_sl.jpg",
+     "color": "#3b6bff",
+     "bg": "carina_bg.png",
+     "bgc": "b",
+     "bgmed": 0.4196
+    }
+   ],
+   "credit": "Data: NASA Roman Space Telescope, program 1059, public archive preview images (STScI). Mosaic, tile matching and crop by this site; not an official product.",
+   "note": "Built from the archive's quick-look previews of all 536 tiles: edited (tile seams matched, rotated and cropped). Black patches are sky with no data in that filter; they are left unfilled.",
+   "defaults": {
+    "g": {
+     "flat": 0.8,
+     "sat": 1.5,
+     "warm": 0.08,
+     "contrast": 1.1
+    },
+    "ch": [
+     {
+      "blk": 0.1,
+      "mid": 1.15,
+      "amt": 1.1
+     },
+     {
+      "blk": 0.12,
+      "mid": 1.0,
+      "amt": 1.0
+     },
+     {
+      "blk": 0.18,
+      "mid": 0.9,
+      "amt": 0.8
+     }
+    ]
+   }
+  }
+ ]
+}
