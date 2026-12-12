@@ -31,7 +31,13 @@
    ],
    "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/carina-nebula-complex/",
    "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter.",
-   "telescope": "roman"
+   "telescope": "roman",
+   "trim": [
+    0.073,
+    0.0145,
+    0.855,
+    0.9695
+   ]
   },
   {
    "id": "nasa_lmc",
@@ -64,7 +70,13 @@
    ],
    "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/large-magellanic-cloud/",
    "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter.",
-   "telescope": "roman"
+   "telescope": "roman",
+   "trim": [
+    0.044,
+    0.1357,
+    0.825,
+    0.6951
+   ]
   },
   {
    "id": "nasa_orion",
@@ -97,7 +109,13 @@
    ],
    "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/orion-nebula/",
    "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter.",
-   "telescope": "roman"
+   "telescope": "roman",
+   "trim": [
+    0.0335,
+    0.084,
+    0.932,
+    0.831
+   ]
   },
   {
    "id": "nasa_fornax",
@@ -130,7 +148,13 @@
    ],
    "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/fornax-a/",
    "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter.",
-   "telescope": "roman"
+   "telescope": "roman",
+   "trim": [
+    0.0295,
+    0.171,
+    0.9535,
+    0.6626
+   ]
   },
   {
    "id": "nasa_abell3128",
@@ -163,7 +187,13 @@
    ],
    "credit": "Image: NASA, Caltech/IPAC, STScI; image processing credits on the official release page: https://science.nasa.gov/asset/roman/abell-3128/",
    "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter.",
-   "telescope": "roman"
+   "telescope": "roman",
+   "trim": [
+    0.009,
+    0.1873,
+    0.966,
+    0.6431
+   ]
   },
   {
    "id": "nasa_galcenter",
@@ -196,7 +226,13 @@
    ],
    "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/galactic-center/",
    "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter.",
-   "telescope": "roman"
+   "telescope": "roman",
+   "trim": [
+    0.0564,
+    0.022,
+    0.8861,
+    0.954
+   ]
   },
   {
    "id": "webb_weic2216b",

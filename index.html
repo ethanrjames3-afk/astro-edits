@@ -111,6 +111,7 @@ h2 .ib{margin-left:6px;vertical-align:-3px;text-transform:none}
  <div id="chans"></div>
  <p class="note simple-only">Want black point, midtones and more? Switch to <b>Advanced</b>.</p>
  <div id="dl"><h2>4 · Download</h2>
+ <div class="opt" id="edgeOpt" hidden><span>Edges</span><div class="seg" id="dedge"><button data-v="trim" title="Cut off the ragged black edges left by the camera's shape">Trimmed</button><button data-v="full" title="The whole image, including the ragged black edges">Full mosaic</button></div></div>
  <div class="opt"><span>Shape</span><div class="seg" id="dshape"><button data-v="orig">Original</button><button data-v="16:9">Landscape</button><button data-v="9:16">Portrait</button><button data-v="1:1">Square</button><button data-v="view">What's on screen</button></div></div>
  <div class="opt"><span>Size</span><div class="seg" id="dsize"><button data-v="8000" id="poster" hidden title="8000 px, for prints">Poster</button><button data-v="0">Full</button><button data-v="2000">Medium</button><button data-v="1080">Small</button></div></div>
  <div class="opt"><span>Format</span><div class="seg" id="dfmt"><button data-v="jpg">JPG (smaller)</button><button data-v="png">PNG (best)</button></div></div>
@@ -281,7 +282,7 @@ async function selectBase(id,fromHash){
   if(my!==loadId)return;
   const W=imgs[files.indexOf(b.channels[0].src)].width,H=imgs[files.indexOf(b.channels[0].src)].height;
   cv.width=W;cv.height=H;makeProgram(b,files);upload(imgs);imgs.forEach(im=>im.close&&im.close());
-  ready=true;$('status').hidden=true;if(!toured){toured=true;setTimeout(()=>tourShow(0),400)}$('hint').hidden=false;$('cmp').hidden=false;$('tools').hidden=false;fit();draw();
+  ready=true;$('status').hidden=true;if(!toured){toured=true;setTimeout(()=>tourShow(0),400)}$('hint').hidden=false;$('cmp').hidden=false;$('tools').hidden=false;syncDL();fit();draw();
   history.replaceState(null,'','#'+b.id);
  }catch(e){if(my===loadId)$('st').textContent='Could not load this image: '+e.message}
 }
@@ -300,8 +301,11 @@ const cmp=$('cmp');const on=v=>{showStart=v;draw()};
 cmp.addEventListener('pointerdown',e=>{e.stopPropagation();on(true)});['pointerup','pointerleave','pointercancel'].forEach(t=>cmp.addEventListener(t,()=>on(false)));
 cmp.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();on(true)}});cmp.addEventListener('keyup',()=>on(false));
 const view=$('view');let z=1,tx=0,ty=0;
-const apply=()=>{cv.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;updFrame()};
-function fit(){const r=view.getBoundingClientRect();z=Math.min(r.width/cv.width,r.height/cv.height);tx=(r.width-cv.width*z)/2;ty=(r.height-cv.height*z)/2;apply()}
+// the usable area: Roman's mosaics have ragged black edges, trimmed by default (B.trim, fractions x,y,w,h)
+function area(){const W=cv.width,H=cv.height,t=DL.edges!=='full'&&B&&B.trim;return t?{x:t[0]*W,y:t[1]*H,w:t[2]*W,h:t[3]*H}:{x:0,y:0,w:W,h:H}}
+const apply=()=>{cv.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;
+ const a=area();cv.style.clipPath=(a.w<cv.width||a.h<cv.height)?`inset(${a.y}px ${cv.width-a.x-a.w}px ${cv.height-a.y-a.h}px ${a.x}px)`:'none';updFrame()};
+function fit(){const r=view.getBoundingClientRect(),a=area();z=Math.min(r.width/a.w,r.height/a.h);tx=(r.width-a.w*z)/2-a.x*z;ty=(r.height-a.h*z)/2-a.y*z;apply()}
 new ResizeObserver(()=>{if(ready)fit()}).observe(view);
 const zoomAt=(mx,my,nz)=>{nz=Math.min(Math.max(nz,0.03),10);tx=mx-(mx-tx)*nz/z;ty=my-(my-ty)*nz/z;z=nz;apply()};
 view.addEventListener('wheel',e=>{if(!ready)return;e.preventDefault();const r=view.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,z*Math.exp(-e.deltaY*0.0015))},{passive:false});
@@ -318,11 +322,11 @@ view.addEventListener('dblclick',()=>{if(ready)fit()});
 
 // ---------- save & share ----------
 // ---------- download options ----------
-const DL={shape:'orig',size:0,fmt:'jpg'};
+const DL={shape:'orig',size:0,fmt:'jpg',edges:'trim'};
 try{Object.assign(DL,JSON.parse(localStorage.getItem('remix:dl'))||{})}catch(e){}
-function cropBox(){const W=cv.width,H=cv.height;if(DL.shape==='orig')return{x:0,y:0,w:W,h:H};
+function cropBox(){const A=area();if(DL.shape==='orig')return A;
  // the part of the image visible on screen; zooming in makes the crop tighter
- const r=view.getBoundingClientRect(),x0=Math.max(0,-tx/z),y0=Math.max(0,-ty/z),x1=Math.min(W,(r.width-tx)/z),y1=Math.min(H,(r.height-ty)/z);
+ const r=view.getBoundingClientRect(),x0=Math.max(A.x,-tx/z),y0=Math.max(A.y,-ty/z),x1=Math.min(A.x+A.w,(r.width-tx)/z),y1=Math.min(A.y+A.h,(r.height-ty)/z);
  const vw=Math.max(1,x1-x0),vh=Math.max(1,y1-y0);if(DL.shape==='view')return{x:x0,y:y0,w:vw,h:vh};
  const[a,b]=DL.shape.split(':').map(Number),ar=a/b;let w,h;if(vw/vh>ar){h=vh;w=vh*ar}else{w=vw;h=vw/ar}
  return{x:x0+(vw-w)/2,y:y0+(vh-h)/2,w,h}}
@@ -333,9 +337,9 @@ function updFrame(){const f=$('frame');if(!ready||DL.shape==='orig'){f.hidden=tr
  if(!ready)return;const c=cropBox(),[w,h]=outSize(c);
  const pb=$('poster');if(pb){pb.disabled=posterOK&&!POSTER[B.id];pb.title=pb.disabled?'No larger version of this image':'8000 px, for prints'}
  $('dinfo').textContent=`Saves ${w} × ${h} px ${DL.fmt.toUpperCase()}.`+(DL.size===8000?(hasPoster()?` Poster downloads an extra ${(POSTER[B.id][2]/1048576).toFixed(0)} MB first.`:' This image has no poster version, so it saves at full size.'):'')+(DL.shape==='orig'?'':' Drag or zoom the picture to choose what goes inside the frame.')+(TIER==='small'&&!DL.size&&Math.max(B.w,B.h)>2048?' (Full size is 2048 px on this device.)':'')}
-function syncDL(){for(const[id,k]of[['dshape','shape'],['dsize','size'],['dfmt','fmt']])document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(DL[k])===b.dataset.v));
+function syncDL(){$('edgeOpt').hidden=!(B&&B.trim);for(const[id,k]of[['dshape','shape'],['dsize','size'],['dfmt','fmt'],['dedge','edges']])document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(DL[k])===b.dataset.v));
  try{localStorage.setItem('remix:dl',JSON.stringify(DL))}catch(e){}updFrame()}
-for(const[id,k]of[['dshape','shape'],['dsize','size'],['dfmt','fmt']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;DL[k]=k==='size'?+b.dataset.v:b.dataset.v;syncDL()};
+for(const[id,k]of[['dshape','shape'],['dsize','size'],['dfmt','fmt'],['dedge','edges']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;DL[k]=k==='size'?+b.dataset.v:b.dataset.v;syncDL();if(k==='edges'&&ready)fit()};
 syncDL();
 let saving=false;
 async function posterRender(c){const id=B.id,[PW,PH]=POSTER[id],k=PW/cv.width,files=[...new Set(B.channels.flatMap(x=>[x.src,x.sl,x.bg].filter(Boolean)))],ti=files.indexOf(B.channels[0].src);
