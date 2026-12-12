@@ -63,6 +63,24 @@ aside.simple #chans{display:flex;flex-wrap:wrap;gap:6px;margin-top:0}
 aside.simple .ch{border:1px solid var(--line);padding:4px 10px 4px 4px;margin:0;border-radius:20px}
 aside.simple .chh{margin:0}
 aside.simple .chh strong{font-size:13px;font-weight:500}
+.row{grid-template-columns:100px minmax(0,1fr) 40px}
+.lc{display:flex;align-items:center;gap:5px}
+.ib{min-height:0;width:18px;height:18px;padding:0;border-radius:50%;font:600 11px/1 Georgia,serif;font-style:italic;color:var(--mute);background:none;border:1px solid #3a3f55;flex:none;display:inline-grid;place-items:center}
+.ib:hover,.ib[aria-expanded=true]{color:#1a1205;background:var(--acc);border-color:var(--acc)}
+.tip{font-size:12.5px;line-height:1.45;color:#cfd3e2;background:#191c29;border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin:2px 0 6px}
+h2 .ib{margin-left:6px;vertical-align:-3px;text-transform:none}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#help{width:30px;height:30px;font-size:15px;font-style:normal;font-family:system-ui,sans-serif}
+.opt{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}
+.opt>span{font-size:13px;color:var(--mute)}
+.opt .seg button{min-height:30px;font-size:13px;padding:0 9px}
+#frame{position:absolute;border:2px solid var(--acc);box-shadow:0 0 0 9999px #000a;pointer-events:none;border-radius:2px}
+#tourbg{position:fixed;inset:0;z-index:50}
+#tcard{position:fixed;z-index:52;width:min(320px,calc(100vw - 24px));background:#151827;border:1px solid var(--acc);border-radius:12px;padding:14px 16px;box-shadow:0 10px 40px #000c}
+#tcard b{display:block;font-size:16px;margin-bottom:4px}
+#tcard p{margin:0 0 12px;color:#cfd3e2;font-size:14px}
+.tnav{display:flex;align-items:center;gap:8px}.tnav span{flex:1;color:var(--mute);font-size:12px}
+.hl{outline:2px solid var(--acc)!important;outline-offset:4px;border-radius:8px;position:relative;z-index:51}
 @media(max-width:860px){#hint{display:none}main{grid-template-columns:1fr;height:auto}#view{height:58vh;position:sticky;top:0;z-index:2}aside{border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
@@ -72,10 +90,11 @@ aside.simple .chh strong{font-size:13px;font-weight:500}
  <div id="status"><div><b>Roman Remix</b><span id="st">Loading…</span><div class="bar"><i id="pb"></i></div></div></div>
  <div id="hint" hidden>Scroll or pinch to zoom · drag to move · double-click to fit</div>
  <div id="tools" hidden><button id="undo" title="Undo your last change (Ctrl+Z)" disabled>↶ Undo</button><button id="reset" title="Go back to the starting image">Start over</button></div>
+ <div id="frame" hidden></div>
  <button id="cmp" hidden title="Hold to see the starting image">Hold to compare</button>
 </div>
 <aside>
- <h1>Roman Remix</h1>
+ <div class="hrow"><h1>Roman Remix</h1><button class="ib" id="help" aria-label="Show the quick tour" title="Quick tour">?</button></div>
  <p class="sub">Pick an image from NASA's Roman Space Telescope, recolour it, and download your own version. Everything runs in your browser.</p>
  <h2>1 · Pick an image</h2>
  <div class="fields" id="fields"></div>
@@ -85,11 +104,15 @@ aside.simple .chh strong{font-size:13px;font-weight:500}
  <div class="seg" id="looks"></div>
  <div class="fthead"><h2>3 · Fine-tune</h2><div class="seg mode" id="mode" role="group" aria-label="How many controls"><button data-m="simple">Simple</button><button data-m="adv">Advanced</button></div></div>
  <div id="glob"></div>
- <h2 class="simple-only" style="margin-top:14px">Colours</h2>
+ <h2 style="margin-top:14px">Colours<button class="ib" data-i="colours" aria-expanded="false" aria-label="About colours">i</button></h2><div class="tip" id="tip_colours" hidden></div>
  <div id="chans"></div>
  <p class="note simple-only">Want black point, midtones and more? Switch to <b>Advanced</b>.</p>
- <h2>4 · Keep it</h2>
- <div class="btns"><button class="main" id="save">Download PNG</button><button id="share">Copy share link</button></div>
+ <div id="dl"><h2>4 · Download</h2>
+ <div class="opt"><span>Shape</span><div class="seg" id="dshape"><button data-v="orig">Original</button><button data-v="16:9">Landscape</button><button data-v="9:16">Portrait</button><button data-v="1:1">Square</button><button data-v="view">What's on screen</button></div></div>
+ <div class="opt"><span>Size</span><div class="seg" id="dsize"><button data-v="0">Full</button><button data-v="2000">Medium</button><button data-v="1080">Small</button></div></div>
+ <div class="opt"><span>Format</span><div class="seg" id="dfmt"><button data-v="jpg">JPG (smaller)</button><button data-v="png">PNG (best)</button></div></div>
+ <p class="note" id="dinfo"></p>
+ <div class="btns"><button class="main" id="save">Download</button><button id="share">Copy share link</button></div></div>
  <div id="msg" role="status"></div>
  <p class="note" id="credit"></p>
  <details><summary>About this site</summary>
@@ -98,6 +121,7 @@ aside.simple .chh strong{font-size:13px;font-weight:500}
  </details>
 </aside>
 </main>
+<div id="tourbg" hidden></div><div id="tcard" hidden role="dialog" aria-labelledby="tt"><b id="tt"></b><p id="tb"></p><div class="tnav"><span id="tn"></span><button id="tskip">Skip</button><button class="main" id="tnext">Next</button></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -128,19 +152,37 @@ function defaults(b){const d=b.defaults||{};
   ch:b.channels.map((c,i)=>Object.assign({on:true,color:c.color,blk:0,wht:1,mid:1,amt:1},(d.ch||[])[i]||{}))}}
 
 // ---------- UI ----------
+const INFO={
+ bright:'Makes the whole picture lighter or darker.',
+ sat:'How strong the colours are. 0 is black and white; higher is more vivid.',
+ stars:'Fades the stars so the glowing gas and dust stand out. 1 is the original, lower fades stars, higher makes them bolder.',
+ warm:'Tints the whole picture towards orange (right) or blue (left).',
+ contrast:'Pushes darks and lights further apart (higher) or closer together (lower).',
+ flat:'Evens out the patchy background glow left over from joining the tiles, so the sky looks evenly lit.',
+ blk:'Anything darker than this in this channel turns black. Raise it to clean up a grey, noisy background.',
+ wht:'Anything brighter than this becomes full brightness. Lower it to bring out faint detail; raise it if bright areas look burnt out.',
+ mid:'Brightens (higher) or darkens (lower) the in-between tones without changing pure black or white. Great for faint wisps.',
+ amt:'How much this channel adds to the picture. 0 switches it off; above 1 boosts it.',
+ colours:'The picture is built from separate layers called channels. Click a swatch to choose the colour each one is shown in.'
+};
+const INFO_FILTERS='Each channel here is one Roman filter, a different wavelength of light (in micrometres, µm). The longer wavelengths (bigger numbers) see through more dust. Click a swatch to choose the colour each filter is shown in.';
 const SIMPLE=['bright','sat','stars'];
-function rowH(id,l,mn,mx,st,cls){return `<div class="row ${cls||''}"><label for="${id}">${l}</label><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}"><output id="${id}_o"></output></div>`}
+function rowH(id,l,mn,mx,st,cls,key){return `<div class="${cls||''}"><div class="row"><div class="lc"><label for="${id}">${l}</label><button class="ib" data-i="${id}" data-k="${key}" aria-expanded="false" aria-label="What does ${l} do?">i</button></div><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}"><output id="${id}_o"></output></div><div class="tip" id="tip_${id}" hidden></div></div>`}
 function buildControls(){
  const hasBg=B.channels.some(c=>c.bg);
  // Simple mode shows Brightness, Saturation, Stars and one colour swatch per channel; Advanced shows everything.
  const gl_=GL.filter(g=>g[0]!=='flat'||hasBg).sort((a,b)=>(SIMPLE.indexOf(a[0])+1||9)-(SIMPLE.indexOf(b[0])+1||9));
- $('glob').innerHTML=gl_.map(g=>rowH('g_'+g[0],g[1],g[2],g[3],g[4],SIMPLE.includes(g[0])?'':'adv')).join('');
+ $('glob').innerHTML=gl_.map(g=>rowH('g_'+g[0],g[1],g[2],g[3],g[4],SIMPLE.includes(g[0])?'':'adv',g[0])).join('');
  $('chans').innerHTML=B.channels.map((c,i)=>`<div class="ch" id="ch${i}"><div class="chh"><input type="color" id="c${i}_color" aria-label="${c.name} colour"><strong>${c.name}</strong><label class="adv"><input type="checkbox" id="c${i}_on"> show</label></div>`+
-  PC.map(p=>rowH(`c${i}_${p[0]}`,p[1],p[2],p[3],p[4],'adv')).join('')+'</div>').join('');
+  PC.map(p=>rowH(`c${i}_${p[0]}`,p[1],p[2],p[3],p[4],'adv',p[0])).join('')+'</div>').join('');
 }
 let MODE='simple';try{MODE=localStorage.getItem('remix:mode')||'simple'}catch(e){}
 function setMode(m){MODE=m;document.querySelector('aside').classList.toggle('simple',m==='simple');
  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));try{localStorage.setItem('remix:mode',m)}catch(e){}}
+document.querySelector('aside').addEventListener('click',e=>{const b=e.target.closest('.ib[data-i]');if(!b)return;
+ const tip=$('tip_'+b.dataset.i),open=b.getAttribute('aria-expanded')!=='true';
+ tip.textContent=b.dataset.i==='colours'?(B&&B.id==='carina_filters'?INFO_FILTERS:INFO.colours):INFO[b.dataset.k];
+ tip.hidden=!open;b.setAttribute('aria-expanded',open)});
 $('mode').onclick=e=>{const t=e.target.closest('button');if(t)setMode(t.dataset.m)};
 setMode(MODE);
 function sync(){$('undo').disabled=!hist.length&&!pending;
@@ -222,7 +264,7 @@ async function selectBase(id,fromHash){
  const sibs=M.bases.filter(x=>x.field===b.field);$('baseWrap').hidden=sibs.length<2;
  $('bases').innerHTML=sibs.map(x=>`<button data-id="${x.id}" aria-pressed="${x.id===b.id}">${x.label}</button>`).join('');
  $('bnote').textContent=b.note||'';$('credit').innerHTML=esc(b.credit).replace(/(https:\/\/\S+?)(\.?)$/,'<a href="$1" target="_blank" rel="noopener">$1</a>$2');
- START=defaults(b);S=fromHash||stored(b)||clone(START);hist=[];buildControls();sync();
+ START=defaults(b);$('tip_colours').hidden=true;document.querySelector('[data-i=colours]').setAttribute('aria-expanded','false');S=fromHash||stored(b)||clone(START);hist=[];buildControls();sync();
  const files=[...new Set(b.channels.flatMap(c=>[c.src,c.sl,c.bg].filter(Boolean)))];
  const got=files.map(()=>0),tot=files.map(()=>0);
  try{
@@ -231,7 +273,7 @@ async function selectBase(id,fromHash){
   if(my!==loadId)return;
   const W=imgs[files.indexOf(b.channels[0].src)].width,H=imgs[files.indexOf(b.channels[0].src)].height;
   cv.width=W;cv.height=H;makeProgram(b,files);upload(imgs);imgs.forEach(im=>im.close&&im.close());
-  ready=true;$('status').hidden=true;$('hint').hidden=false;$('cmp').hidden=false;$('tools').hidden=false;fit();draw();
+  ready=true;$('status').hidden=true;if(!toured){toured=true;setTimeout(()=>tourShow(0),400)}$('hint').hidden=false;$('cmp').hidden=false;$('tools').hidden=false;fit();draw();
   history.replaceState(null,'','#'+b.id);
  }catch(e){if(my===loadId)$('st').textContent='Could not load this image: '+e.message}
 }
@@ -246,7 +288,7 @@ const cmp=$('cmp');const on=v=>{showStart=v;draw()};
 cmp.addEventListener('pointerdown',e=>{e.stopPropagation();on(true)});['pointerup','pointerleave','pointercancel'].forEach(t=>cmp.addEventListener(t,()=>on(false)));
 cmp.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();on(true)}});cmp.addEventListener('keyup',()=>on(false));
 const view=$('view');let z=1,tx=0,ty=0;
-const apply=()=>cv.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;
+const apply=()=>{cv.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;updFrame()};
 function fit(){const r=view.getBoundingClientRect();z=Math.min(r.width/cv.width,r.height/cv.height);tx=(r.width-cv.width*z)/2;ty=(r.height-cv.height*z)/2;apply()}
 new ResizeObserver(()=>{if(ready)fit()}).observe(view);
 const zoomAt=(mx,my,nz)=>{nz=Math.min(Math.max(nz,0.03),10);tx=mx-(mx-tx)*nz/z;ty=my-(my-ty)*nz/z;z=nz;apply()};
@@ -263,15 +305,60 @@ view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
 view.addEventListener('dblclick',()=>{if(ready)fit()});
 
 // ---------- save & share ----------
-$('save').onclick=()=>{if(!ready)return;msg('Preparing your PNG…');render(S);
- (cv.toBlob(b=>{if(!b){msg('Could not create the image.');return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`roman-remix-${B.id}.png`;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),10000);msg(`Downloaded (${cv.width}×${cv.height} px). Please keep the credit: ${B.credit.split(/[;.] /)[0]}.`)},'image/png'))};
+// ---------- download options ----------
+const DL={shape:'orig',size:0,fmt:'jpg'};
+try{Object.assign(DL,JSON.parse(localStorage.getItem('remix:dl'))||{})}catch(e){}
+function cropBox(){const W=cv.width,H=cv.height;if(DL.shape==='orig')return{x:0,y:0,w:W,h:H};
+ // the part of the image visible on screen; zooming in makes the crop tighter
+ const r=view.getBoundingClientRect(),x0=Math.max(0,-tx/z),y0=Math.max(0,-ty/z),x1=Math.min(W,(r.width-tx)/z),y1=Math.min(H,(r.height-ty)/z);
+ const vw=Math.max(1,x1-x0),vh=Math.max(1,y1-y0);if(DL.shape==='view')return{x:x0,y:y0,w:vw,h:vh};
+ const[a,b]=DL.shape.split(':').map(Number),ar=a/b;let w,h;if(vw/vh>ar){h=vh;w=vh*ar}else{w=vw;h=vw/ar}
+ return{x:x0+(vw-w)/2,y:y0+(vh-h)/2,w,h}}
+function outSize(c){const s=Math.min(1,(DL.size||1e9)/Math.max(c.w,c.h));return[Math.max(1,Math.round(c.w*s)),Math.max(1,Math.round(c.h*s))]}
+function updFrame(){const f=$('frame');if(!ready||DL.shape==='orig'){f.hidden=true}else{const c=cropBox();f.hidden=false;
+  Object.assign(f.style,{left:tx+c.x*z+'px',top:ty+c.y*z+'px',width:c.w*z+'px',height:c.h*z+'px'})}
+ if(!ready)return;const c=cropBox(),[w,h]=outSize(c);
+ $('dinfo').textContent=`Saves ${w} × ${h} px ${DL.fmt.toUpperCase()}.`+(DL.shape==='orig'?'':' Drag or zoom the picture to choose what goes inside the frame.')+(TIER==='small'&&!DL.size?' (Full size is 2048 px on this device.)':'')}
+function syncDL(){for(const[id,k]of[['dshape','shape'],['dsize','size'],['dfmt','fmt']])document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(DL[k])===b.dataset.v));
+ try{localStorage.setItem('remix:dl',JSON.stringify(DL))}catch(e){}updFrame()}
+for(const[id,k]of[['dshape','shape'],['dsize','size'],['dfmt','fmt']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;DL[k]=k==='size'?+b.dataset.v:b.dataset.v;syncDL()};
+syncDL();
+$('save').onclick=()=>{if(!ready)return;render(S);
+ const c=cropBox(),[w,h]=outSize(c),o=document.createElement('canvas');o.width=w;o.height=h;
+ const g=o.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(cv,c.x,c.y,c.w,c.h,0,0,w,h);
+ const png=DL.fmt==='png';msg('Preparing your image…');
+ o.toBlob(b=>{if(!b){msg('Could not create the image.');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`roman-remix-${B.id}-${w}x${h}.${png?'png':'jpg'}`;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);msg(`Downloaded ${w} × ${h} px (${(b.size/1048576).toFixed(1)} MB). Please keep the credit: ${B.credit.split(/[;.] /)[0]}.`)},png?'image/png':'image/jpeg',0.95)};
 const r3=o=>JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='number'?Math.round(v*1000)/1000:v));
 const enc=s=>btoa(unescape(encodeURIComponent(JSON.stringify(r3(s))))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
 $('share').onclick=async()=>{if(!B)return;const url=location.href.split('#')[0]+'#'+B.id+'~'+enc(S);
  try{await navigator.clipboard.writeText(url);msg('Link copied. Anyone who opens it sees your edit.')}catch(e){prompt('Copy this link:',url)}};
+
+// ---------- quick tour (first visit; ? button replays it) ----------
+const TOUR=[
+ ['#view','Welcome to Roman Remix','This is a real image from NASA\'s Roman Space Telescope. Scroll or pinch to zoom, and drag to look around.'],
+ ['#fields','1 · Pick an image','Choose one of six places in space. Carina also has a “Roman filters” version built from the telescope\'s separate filters.'],
+ ['#looks','2 · Try a look','One click recolours the whole picture. Press “Surprise me” for random colours.'],
+ ['#glob','3 · Fine-tune','Start with three sliders. Tap the little i next to any slider to see what it does. Switch to Advanced for every control.'],
+ ['#tools','Changed your mind?','Undo steps back one change (or press Ctrl+Z). Start over returns to the original. Hold “Hold to compare” to peek at the original.'],
+ ['#dl','4 · Download','Choose a shape (landscape, portrait, square…) and a size, then download. “Copy share link” lets anyone open your exact edit.']];
+let ti=-1,hlEl=null;const narrow=()=>matchMedia('(max-width:860px)').matches;
+function tourShow(i){if(hlEl)hlEl.classList.remove('hl');if(i<0||i>=TOUR.length){ti=-1;$('tourbg').hidden=$('tcard').hidden=true;try{localStorage.setItem('remix:toured','1')}catch(e){}return}
+ ti=i;const[sel,tt,tb]=TOUR[i],el=document.querySelector(sel);hlEl=el;el.classList.add('hl');
+ $('tt').textContent=tt;$('tb').textContent=tb;$('tn').textContent=`${i+1} of ${TOUR.length}`;$('tnext').textContent=i===TOUR.length-1?'Done':'Next';
+ $('tourbg').hidden=$('tcard').hidden=false;const card=$('tcard'),inView=!!el.closest('#view');
+ if(narrow()){if(!inView){const y=el.getBoundingClientRect().top+scrollY-innerHeight*0.58-16;scrollTo({top:Math.max(0,y)})}else scrollTo({top:0});
+  Object.assign(card.style,inView?{left:'12px',right:'auto',top:'auto',bottom:'12px'}:{left:'12px',right:'auto',top:'12px',bottom:'auto'})}
+ else{if(!inView)el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect(),aw=document.querySelector('aside').getBoundingClientRect();
+  if(inView){Object.assign(card.style,{left:Math.max(12,r.left+r.width/2-160)+'px',top:Math.min(innerHeight-220,r.top+(sel==='#tools'?r.height+14:r.height/2-80))+'px',right:'auto',bottom:'auto'})}
+  else{const ch=card.offsetHeight||180;Object.assign(card.style,{left:Math.max(12,aw.left-336)+'px',top:Math.min(Math.max(12,r.top),innerHeight-ch-12)+'px',right:'auto',bottom:'auto'})}}
+ $('tnext').focus()}
+$('tnext').onclick=()=>tourShow(ti+1);$('tskip').onclick=()=>tourShow(-1);$('tourbg').onclick=()=>tourShow(-1);
+$('help').onclick=()=>{if(ready)tourShow(0)};
+document.addEventListener('keydown',e=>{if(ti>=0&&e.key==='Escape')tourShow(-1)});
+let toured=false;try{toured=!!localStorage.getItem('remix:toured')}catch(e){}
 
 // ---------- start ----------
 (async()=>{
