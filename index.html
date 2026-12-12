@@ -5,131 +5,235 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Astro Edits: recolour Roman, Webb, Hubble and Chandra space telescope images</title>
 <meta name="description" content="Pick a famous image from the Roman, Webb, Hubble or Chandra space telescopes, recolour it with simple sliders, and download your own version. Runs in your browser; nothing is uploaded.">
+<meta name="theme-color" content="#05060a">
 <style>
-:root{color-scheme:dark;--bg:#07080d;--panel:#10121b;--line:#262a3b;--ink:#eceef6;--mute:#9da3b9;--acc:#ffb54d}
+:root{color-scheme:dark;--bg:#05060a;--s1:#0c0e16;--s2:#121521;--s3:#1b1f2e;--s4:#252a3c;--line:#1f2333;--line2:#2c3246;--ink:#eef0f7;--mute:#9aa0b7;--dim:#6c7290;--acc:#ffb54d;--acc2:#ff8a4d;--on:#1a1205;--r:16px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:100vh}
-#view{position:relative;overflow:hidden;background:#000;cursor:grab;touch-action:none}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(900px 500px at 15% -20%,#232a5a40,transparent 70%),radial-gradient(700px 400px at 100% 0,#5a2a2a26,transparent 70%),var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+svg.i{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button{font:500 13.5px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--s3);border:1px solid var(--line2);border-radius:10px;padding:0 12px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,border-color .15s,color .15s}
+button:hover{background:var(--s4);border-color:#3b4260}
+button:disabled{opacity:.4;cursor:default}
+button:disabled:hover{background:var(--s3);border-color:var(--line2)}
+button.main{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--on);border:0;font-weight:650;box-shadow:0 4px 18px #ff9a4d33}
+button.main:hover{filter:brightness(1.07)}
+button.ghost{background:transparent;border-color:transparent;color:var(--mute)}
+button.ghost:hover{background:var(--s3);color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:#c9d2ff}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:60px minmax(0,1fr);height:100vh;gap:0 14px;padding:0 14px 14px}
+header{grid-column:1/-1;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:.01em;white-space:nowrap;margin-right:6px}
+.brand svg{width:28px;height:28px}
+.hact{margin-left:auto;display:flex;align-items:center;gap:6px}
+#tools{display:flex;gap:2px;padding-right:6px;margin-right:2px;border-right:1px solid var(--line2)}
+#help{width:36px;padding:0;border-radius:50%;font-weight:650;font-size:15px}
+.stage{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;min-height:0}
+#view{position:relative;overflow:hidden;background:#000;border-radius:var(--r);border:1px solid var(--line);cursor:grab;touch-action:none;box-shadow:0 20px 60px #0008}
 #view.drag{cursor:grabbing}
 canvas{position:absolute;left:0;top:0;transform-origin:0 0}
-#status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);padding:24px;background:#000c}
-#status b{display:block;font-size:24px;color:var(--ink);margin-bottom:8px}
-.bar{width:min(320px,70vw);height:6px;background:var(--line);border-radius:3px;margin:14px auto 0;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .15s}
-#hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#cfd3e2;background:#000a;padding:4px 10px;border-radius:6px;pointer-events:none}
-#cmp{position:absolute;right:12px;bottom:10px}
-#tools{position:absolute;left:12px;top:12px;display:flex;gap:6px}
-#tools button,#cmp{background:#0b0d14e6;backdrop-filter:blur(4px)}
-#tools button:disabled{opacity:.45;cursor:default;border-color:var(--line)}
-aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:16px 16px 32px}
-h1{font-size:21px;margin:0 0 2px;letter-spacing:.2px}
-.sub{color:var(--mute);font-size:13px;margin:0 0 14px}
-h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:20px 0 8px;font-weight:600}
-.tels{margin-bottom:8px}.tels button{min-height:32px}
-.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.fields button{padding:0;min-height:0;border-radius:8px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#000;border:2px solid transparent}
-.fields button img{width:100%;height:100%;object-fit:cover;display:block}
-.fields button span{position:absolute;left:0;right:0;bottom:0;font-size:11px;line-height:1.2;padding:12px 4px 3px;background:linear-gradient(#0000,#000d);text-align:left}
-.fields button[aria-pressed=true]{border-color:var(--acc)}
+#status{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);padding:24px;background:radial-gradient(#0b0d18,#000)}
+#status b{display:block;font-size:22px;color:var(--ink);margin-bottom:6px;font-weight:650}
+.bar{width:min(280px,70vw);height:4px;background:var(--s3);border-radius:4px;margin:16px auto 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .15s}
+.chip{position:absolute;font-size:12.5px;color:#d7dbea;background:#06070cc4;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #ffffff14;border-radius:999px;padding:5px 12px}
+#hint{left:12px;bottom:12px;pointer-events:none;transition:opacity .6s}
+#hint.fade{opacity:0}
+#cmp{position:absolute;right:12px;bottom:12px;background:#06070cc4;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:#ffffff1f;border-radius:999px;user-select:none;-webkit-user-select:none}
+#cmp:active{background:var(--acc);color:var(--on)}
+#msg{left:50%;top:14px;transform:translateX(-50%);max-width:calc(100% - 28px);text-align:center;color:var(--ink);border-color:#ffb54d55;pointer-events:none;border-radius:12px;padding:7px 14px}
+#msg:empty{display:none}
+#frame{position:absolute;border:2px solid var(--acc);box-shadow:0 0 0 9999px #000a;pointer-events:none;border-radius:2px}
+
+/* filmstrip */
+.strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding:2px 2px 4px}
+#fields{display:flex;gap:10px;flex:none}
+#fields button{flex:none;width:138px;height:86px;padding:0;border-radius:12px;overflow:hidden;position:relative;background:#000;border:0;box-shadow:inset 0 0 0 1px #ffffff14}
+#fields button img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s,opacity .2s;opacity:.82}
+#fields button:hover img{transform:scale(1.05);opacity:1}
+#fields button span{position:absolute;left:0;right:0;bottom:0;font-size:11.5px;font-weight:550;line-height:1.2;padding:16px 8px 6px;background:linear-gradient(#0000,#000e);text-align:left}
+#fields button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--acc),0 0 0 3px #ffb54d33}
+#fields button[aria-pressed=true] img{opacity:1}
+#telelink{flex:none;width:150px;border-radius:12px;border:1px dashed var(--line2);color:var(--mute);text-decoration:none;font-size:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between}
+#telelink b{color:var(--ink);font-size:13px;font-weight:600;line-height:1.25}
+#telelink:hover{border-color:var(--acc);color:var(--ink)}
+
+/* segmented pills */
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button[aria-pressed=true]{background:var(--acc);color:#1a1205;border-color:var(--acc)}
-.row{display:grid;grid-template-columns:84px minmax(0,1fr) 40px;align-items:center;gap:8px;min-height:30px}
-.row label{font-size:13px;color:var(--mute)}
-.row output{font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--acc);height:26px;margin:0}
-.ch{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
-.ch.off{opacity:.5}
-.chh{display:flex;align-items:center;gap:8px;margin-bottom:2px}
-.chh input[type=color]{width:34px;height:26px;border:1px solid var(--line);border-radius:6px;background:none;padding:0;cursor:pointer;flex:none}
-.chh strong{font-size:14px;font-weight:600;flex:1}
-.chh label{font-size:12px;color:var(--mute);display:flex;gap:4px;align-items:center}
-button{font:500 14px system-ui,sans-serif;color:var(--ink);background:#1b1f2d;border:1px solid var(--line);border-radius:8px;padding:0 12px;min-height:36px;cursor:pointer}
-button:hover{border-color:var(--acc)}
-button.main{background:var(--acc);color:#1a1205;border-color:var(--acc);font-weight:600}
-button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-#msg{font-size:13px;color:var(--acc);min-height:18px;margin-top:8px}
-.note{font-size:12px;color:var(--mute);margin:8px 0 0}
-.note a{color:#c9d2ff}
-details{margin-top:6px}summary{cursor:pointer;color:var(--mute);font-size:13px}
-.fthead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:20px}
+.seg button{min-height:32px;font-size:13px;padding:0 11px}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+.pill{display:inline-flex;flex-wrap:nowrap;gap:2px;padding:3px;background:var(--s2);border:1px solid var(--line);border-radius:12px}
+.pill button{background:transparent;border:0;border-radius:9px;min-height:30px;color:var(--mute);padding:0 12px}
+.pill button:hover{background:var(--s3);color:var(--ink)}
+.pill button[aria-pressed=true]{background:var(--s4);color:var(--ink);border:0;box-shadow:0 1px 0 #ffffff12 inset}
+.pill.acc button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+
+/* panel */
+aside{background:linear-gradient(#10121c,var(--s1));border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.tabs{display:flex;gap:2px;margin:10px 10px 0;padding:3px;background:var(--s2);border:1px solid var(--line);border-radius:12px}
+.tabs button{flex:1;background:none;border:0;color:var(--mute);border-radius:9px;min-height:34px;font-weight:550}
+.tabs button:hover{background:var(--s3);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--s4);color:var(--ink)}
+.panes{flex:1;overflow-y:auto;padding:6px 16px 20px;scrollbar-width:thin}
+h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin:18px 0 10px;font-weight:650;display:flex;align-items:center;gap:6px}
+.note{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.foot{border-top:1px solid var(--line);padding:10px 16px 12px;max-height:34%;overflow-y:auto}
+.foot .note{margin:0;font-size:11.5px;line-height:1.5}
+details{margin-top:6px}summary{cursor:pointer;color:var(--dim);font-size:12px}
+details .note{margin-top:6px}
+
+/* looks */
+.looks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.looks button{flex-direction:column;align-items:stretch;padding:5px;min-height:0;border-radius:12px;background:var(--s2);border-color:var(--line);gap:6px}
+.looks button i{display:block;height:46px;border-radius:8px}
+.looks button span{font-size:12.5px;padding:0 3px 2px;text-align:left}
+.looks button:hover{border-color:var(--acc)}
+.looks button.on{border-color:var(--acc);box-shadow:0 0 0 2px #ffb54d33}
+
+/* sliders */
+.fthead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 6px}
 .fthead h2{margin:0}
-.mode button{min-height:30px;font-size:13px;padding:0 10px}
-#chans{margin-top:10px}
+.rw{padding:6px 0 2px}
+.row{display:flex;align-items:center;gap:6px}
+.row label{font-size:13px;color:#cfd3e2}
+.row output{margin-left:auto;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;background:var(--s2);border-radius:6px;padding:1px 7px}
+.lc{display:flex;align-items:center;gap:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;width:100%;height:24px;margin:0;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--p),var(--s4) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;margin-top:-6px;box-shadow:0 0 0 4px #ffb54d30,0 1px 4px #000a;transition:transform .1s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--s4)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--acc)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffb54d30}
+.ib{min-height:0;width:17px;height:17px;padding:0;border-radius:50%;font:600 10.5px/1 Georgia,serif;font-style:italic;color:var(--dim);background:none;border:1px solid var(--line2);flex:none}
+.ib:hover,.ib[aria-expanded=true]{color:var(--on);background:var(--acc);border-color:var(--acc)}
+.tip{font-size:12.5px;line-height:1.45;color:#cfd3e2;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:4px 0 6px}
+h2 .ib{text-transform:none}
+
+/* channels */
+#chans{display:grid;gap:8px}
+.ch{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ch.off{opacity:.5}
+.chh{display:flex;align-items:center;gap:10px}
+.chh input[type=color]{width:28px;height:28px;border:2px solid #ffffff22;border-radius:50%;background:none;padding:0;cursor:pointer;flex:none;overflow:hidden}
+.chh input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.chh input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+.chh input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+.chh strong{font-size:13.5px;font-weight:600;flex:1}
+.chh label{font-size:12px;color:var(--mute);display:flex;gap:5px;align-items:center}
 aside.simple .adv{display:none}
 aside:not(.simple) .simple-only{display:none}
-aside.simple #chans{display:flex;flex-wrap:wrap;gap:6px;margin-top:0}
-aside.simple .ch{border:1px solid var(--line);padding:4px 10px 4px 4px;margin:0;border-radius:20px}
-aside.simple .chh{margin:0}
-aside.simple .chh strong{font-size:13px;font-weight:500}
-.row{grid-template-columns:100px minmax(0,1fr) 40px}
-.lc{display:flex;align-items:center;gap:5px}
-.ib{min-height:0;width:18px;height:18px;padding:0;border-radius:50%;font:600 11px/1 Georgia,serif;font-style:italic;color:var(--mute);background:none;border:1px solid #3a3f55;flex:none;display:inline-grid;place-items:center}
-.ib:hover,.ib[aria-expanded=true]{color:#1a1205;background:var(--acc);border-color:var(--acc)}
-.tip{font-size:12.5px;line-height:1.45;color:#cfd3e2;background:#191c29;border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin:2px 0 6px}
-h2 .ib{margin-left:6px;vertical-align:-3px;text-transform:none}
-.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#help{width:30px;height:30px;font-size:15px;font-style:normal;font-family:system-ui,sans-serif}
-.opt{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}
-.opt>span{font-size:13px;color:var(--mute)}
-.opt .seg button{min-height:30px;font-size:13px;padding:0 9px}
-#frame{position:absolute;border:2px solid var(--acc);box-shadow:0 0 0 9999px #000a;pointer-events:none;border-radius:2px}
-#tourbg{position:fixed;inset:0;z-index:50}
-#tcard{position:fixed;z-index:52;width:min(320px,calc(100vw - 24px));background:#151827;border:1px solid var(--acc);border-radius:12px;padding:14px 16px;box-shadow:0 10px 40px #000c}
+aside.simple #chans{display:flex;flex-wrap:wrap;gap:6px}
+aside.simple .ch{padding:4px 12px 4px 4px;border-radius:999px}
+aside.simple .chh{gap:8px}
+aside.simple .chh strong{font-size:12.5px;font-weight:500}
+aside.simple .chh input[type=color]{width:26px;height:26px}
+
+/* download */
+.opt{margin:0 0 14px}
+.opt>span{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
+#dinfo{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:#cfd3e2;margin:4px 0 12px}
+.dbtns{display:grid;gap:8px}
+.dbtns button{min-height:44px;font-size:14.5px}
+
+/* tour */
+#tourbg{position:fixed;inset:0;z-index:50;background:#0006}
+#tcard{position:fixed;z-index:52;width:min(320px,calc(100vw - 24px));background:#141726f2;backdrop-filter:blur(10px);border:1px solid #ffb54d66;border-radius:14px;padding:16px 18px;box-shadow:0 16px 50px #000c}
 #tcard b{display:block;font-size:16px;margin-bottom:4px}
-#tcard p{margin:0 0 12px;color:#cfd3e2;font-size:14px}
+#tcard p{margin:0 0 14px;color:#cfd3e2;font-size:14px}
 .tnav{display:flex;align-items:center;gap:8px}.tnav span{flex:1;color:var(--mute);font-size:12px}
-.hl{outline:2px solid var(--acc)!important;outline-offset:4px;border-radius:8px;position:relative;z-index:51}
-@media(max-width:860px){#hint{display:none}main{grid-template-columns:1fr;height:auto}#view{height:58vh;position:sticky;top:0;z-index:2}aside{border-left:0;border-top:1px solid var(--line)}}
+.hl{outline:2px solid var(--acc)!important;outline-offset:4px;border-radius:10px;position:relative;z-index:51}
+
+/* phones and narrow windows */
+@media(max-width:1100px){.lbl{display:none}#tools button,#share{padding:0 10px}}
+@media(max-width:860px){
+ .app{display:block;height:auto;padding:0}
+ header{flex-wrap:wrap;gap:8px 6px;padding:10px}
+ .brand{font-size:16px;margin:0}.brand svg{width:24px;height:24px}
+ .hact{gap:2px}#tools{padding-right:0;margin-right:0;border-right:0}#tools button,.hact>button{padding:0 9px}#share{display:none}
+ header .tels{order:3;width:100%;overflow-x:auto}
+ header .tels button{flex:1}
+ .stage{display:contents}
+ #view{position:sticky;top:0;z-index:5;height:50vh;border-radius:0;border-left:0;border-right:0}
+ #hint{display:none}
+ .strip{padding:10px 12px 4px}
+ #fields button{width:116px;height:74px}
+ #telelink{width:124px}
+ aside{border-radius:0;border-left:0;border-right:0;overflow:visible;margin-top:8px}
+ .tabs{position:sticky;top:calc(50vh + 6px);z-index:4;margin:8px 10px 0;background:#121521f2;backdrop-filter:blur(8px)}
+ .panes{overflow:visible;padding-bottom:16px}
+ .foot{max-height:none}
+ .looks{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
-<main>
-<div id="view"><canvas id="cv"></canvas>
- <div id="status"><div><b>Astro Edits</b><span id="st">Loading…</span><div class="bar"><i id="pb"></i></div></div></div>
- <div id="hint" hidden>Scroll or pinch to zoom · drag to move · double-click to fit</div>
- <div id="tools" hidden><button id="undo" title="Undo your last change (Ctrl+Z)" disabled>↶ Undo</button><button id="reset" title="Go back to the starting image">Start over</button></div>
- <div id="frame" hidden></div>
- <button id="cmp" hidden title="Hold to see the starting image">Hold to compare</button>
-</div>
+<div class="app">
+<header>
+ <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff7a4d"/></linearGradient></defs><circle cx="16" cy="16" r="7" fill="url(#lg)"/><ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#9fb4ff" stroke-width="1.6" transform="rotate(-25 16 16)"/><circle cx="27.5" cy="10.6" r="1.8" fill="#cfe0ff"/></svg><span>Astro Edits</span></div>
+ <div class="pill tels" id="tels" role="group" aria-label="Telescope"></div>
+ <div class="hact">
+  <div id="tools" hidden><button class="ghost" id="undo" title="Undo your last change (Ctrl+Z)" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span class="lbl">Undo</span></button><button class="ghost" id="reset" title="Go back to the starting image"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="lbl">Start over</span></button></div>
+  <button class="ghost" id="share" title="Copy a link to your exact edit"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="lbl">Share</span></button>
+  <button id="help" aria-label="Show the quick tour" title="Quick tour">?</button>
+  <button class="main" id="goExport"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Download</span></button>
+ </div>
+</header>
+<section class="stage">
+ <div id="view"><canvas id="cv"></canvas>
+  <div id="status"><div><b>Astro Edits</b><span id="st">Loading…</span><div class="bar"><i id="pb"></i></div></div></div>
+  <div id="hint" class="chip" hidden>Scroll or pinch to zoom · drag to move · double-click to fit</div>
+  <div id="frame" hidden></div>
+  <button id="cmp" hidden title="Hold to see the starting image">Hold to compare</button>
+  <div id="msg" class="chip" role="status"></div>
+ </div>
+ <div class="strip"><div id="fields" aria-label="Images"></div><a href="telescopes/roman.html" id="telelink"></a></div>
+</section>
 <aside>
- <div class="hrow"><h1>Astro Edits</h1><button class="ib" id="help" aria-label="Show the quick tour" title="Quick tour">?</button></div>
- <p class="sub">Pick a real image from a space telescope, recolour it, and download your own version. Everything runs in your browser.</p>
- <h2>1 · Pick an image</h2>
- <div class="seg tels" id="tels" role="group" aria-label="Telescope"></div>
- <div class="fields" id="fields"></div>
- <div id="baseWrap"><h2>Starting point</h2><div class="seg" id="bases"></div></div>
- <p class="note" id="bnote"></p>
- <p class="note"><a href="telescopes/roman.html" id="telelink">About the Roman Space Telescope, which took this →</a></p>
- <h2>2 · Pick a look</h2>
- <div class="seg" id="looks"></div>
- <div class="fthead"><h2>3 · Fine-tune</h2><div class="seg mode" id="mode" role="group" aria-label="How many controls"><button data-m="simple">Simple</button><button data-m="adv">Advanced</button></div></div>
- <div id="glob"></div>
- <h2 style="margin-top:14px">Colours<button class="ib" data-i="colours" aria-expanded="false" aria-label="About colours">i</button></h2><div class="tip" id="tip_colours" hidden></div>
- <div id="chans"></div>
- <p class="note simple-only">Want black point, midtones and more? Switch to <b>Advanced</b>.</p>
- <div id="dl"><h2>4 · Download</h2>
- <div class="opt" id="edgeOpt" hidden><span>Edges</span><div class="seg" id="dedge"><button data-v="trim" title="Cut off the ragged black edges left by the camera's shape">Trimmed</button><button data-v="full" title="The whole image, including the ragged black edges">Full mosaic</button></div></div>
- <div class="opt"><span>Shape</span><div class="seg" id="dshape"><button data-v="orig">Original</button><button data-v="16:9">Landscape</button><button data-v="9:16">Portrait</button><button data-v="1:1">Square</button><button data-v="view">What's on screen</button></div></div>
- <div class="opt"><span>Size</span><div class="seg" id="dsize"><button data-v="8000" id="poster" hidden title="8000 px, for prints">Poster</button><button data-v="0">Full</button><button data-v="2000">Medium</button><button data-v="1080">Small</button></div></div>
- <div class="opt"><span>Format</span><div class="seg" id="dfmt"><button data-v="jpg">JPG (smaller)</button><button data-v="png">PNG (best)</button></div></div>
- <p class="note" id="dinfo"></p>
- <div class="btns"><button class="main" id="save">Download</button><button id="share">Copy share link</button></div></div>
- <div id="msg" role="status"></div>
- <p class="note" id="credit"></p>
- <details><summary>About this site</summary>
-  <p class="note">An independent, unofficial hobby project; not affiliated with or endorsed by NASA, ESA, CSA, STScI or the Chandra X-ray Center. Roman images are NASA releases, used under NASA's media guidelines. Webb and Hubble images come from ESA/Webb and ESA/Hubble under the CC BY 4.0 licence. Chandra images come from NASA's Chandra X-ray Center, which asserts no copyright on them; each image's credit is shown under the controls. Learn about each telescope: <a href="telescopes/roman.html">Roman</a>, <a href="telescopes/webb.html">Webb</a>, <a href="telescopes/hubble.html">Hubble</a>, <a href="telescopes/chandra.html">Chandra</a>. Your edits are your own artistic versions of these images, so please say so when you share them and keep the image credit.</p>
- </details>
+ <div class="tabs" role="tablist"><button role="tab" data-tab="look" aria-selected="true">Look</button><button role="tab" data-tab="adjust" aria-selected="false">Adjust</button><button role="tab" data-tab="export" aria-selected="false">Download</button></div>
+ <div class="panes">
+  <div class="pane" id="p_look">
+   <div id="baseWrap"><h2>Starting point</h2><div class="seg" id="bases"></div></div>
+   <p class="note" id="bnote"></p>
+   <h2>Pick a look</h2>
+   <div class="looks" id="looks"></div>
+   <p class="note">Then fine-tune it in <b>Adjust</b>.</p>
+  </div>
+  <div class="pane" id="p_adjust" hidden>
+   <div class="fthead"><h2>Fine-tune</h2><div class="pill mode" id="mode" role="group" aria-label="How many controls"><button data-m="simple">Simple</button><button data-m="adv">Advanced</button></div></div>
+   <div id="glob"></div>
+   <h2 style="margin-top:20px">Colours<button class="ib" data-i="colours" aria-expanded="false" aria-label="About colours">i</button></h2><div class="tip" id="tip_colours" hidden></div>
+   <div id="chans"></div>
+   <p class="note simple-only">Want black point, midtones and more? Switch to <b>Advanced</b>.</p>
+  </div>
+  <div class="pane" id="p_export" hidden><div id="dl">
+   <h2>Download your version</h2>
+   <div class="opt" id="edgeOpt" hidden><span>Edges</span><div class="pill acc" id="dedge"><button data-v="trim" title="Cut off the ragged black edges left by the camera's shape">Trimmed</button><button data-v="full" title="The whole image, including the ragged black edges">Full mosaic</button></div></div>
+   <div class="opt"><span>Shape</span><div class="seg" id="dshape"><button data-v="orig">Original</button><button data-v="16:9">Landscape</button><button data-v="9:16">Portrait</button><button data-v="1:1">Square</button><button data-v="view">What's on screen</button></div></div>
+   <div class="opt"><span>Size</span><div class="pill acc" id="dsize"><button data-v="8000" id="poster" hidden title="8000 px, for prints">Poster</button><button data-v="0">Full</button><button data-v="2000">Medium</button><button data-v="1080">Small</button></div></div>
+   <div class="opt"><span>Format</span><div class="pill acc" id="dfmt"><button data-v="jpg">JPG (smaller)</button><button data-v="png">PNG (best)</button></div></div>
+   <p class="note" id="dinfo"></p>
+   <div class="dbtns"><button class="main" id="save"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download</button><button id="share2">Copy share link</button></div>
+  </div></div>
+ </div>
+ <div class="foot">
+  <p class="note" id="credit"></p>
+  <details><summary>About this site</summary>
+   <p class="note">An independent, unofficial hobby project; not affiliated with or endorsed by NASA, ESA, CSA, STScI or the Chandra X-ray Center. Roman images are NASA releases, used under NASA's media guidelines. Webb and Hubble images come from ESA/Webb and ESA/Hubble under the CC BY 4.0 licence. Chandra images come from NASA's Chandra X-ray Center, which asserts no copyright on them; each image's credit is shown above. Learn about each telescope: <a href="telescopes/roman.html">Roman</a>, <a href="telescopes/webb.html">Webb</a>, <a href="telescopes/hubble.html">Hubble</a>, <a href="telescopes/chandra.html">Chandra</a>. Your edits are your own artistic versions of these images, so please say so when you share them and keep the image credit.</p>
+  </details>
+ </div>
 </aside>
-</main>
+</div>
 <div id="tourbg" hidden></div><div id="tcard" hidden role="dialog" aria-labelledby="tt"><b id="tt"></b><p id="tb"></p><div class="tnav"><span id="tn"></span><button id="tskip">Skip</button><button class="main" id="tnext">Next</button></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
 const clone=o=>JSON.parse(JSON.stringify(o));
-const msg=t=>$('msg').textContent=t;
+let msgT=0;const msg=t=>{$('msg').textContent=t;clearTimeout(msgT);if(t)msgT=setTimeout(()=>$('msg').textContent='',/Downloading|Rendering|Preparing/.test(t)?60000:7000)};
 let M,B,S,START,hist=[],TEL='roman';
 const TELS={roman:'Roman',webb:'Webb',hubble:'Hubble',chandra:'Chandra'},TELFULL={roman:'Roman Space Telescope',webb:'James Webb Space Telescope',hubble:'Hubble Space Telescope',chandra:'Chandra X-ray Observatory'};
 const GL=[['stars','Stars',0,1.5,0.01],['flat','Even out sky',0,1.5,0.01],['sat','Saturation',0,3,0.01],['warm','Warmth',-0.6,0.6,0.01],['bright','Brightness',0.3,3,0.01],['contrast','Contrast',0.5,2.5,0.01]];
@@ -170,7 +274,7 @@ const INFO={
  colours:'The picture is built from separate layers called channels. Click a swatch to choose the colour each one is shown in.'
 };
 const SIMPLE=['bright','sat','stars'];
-function rowH(id,l,mn,mx,st,cls,key){return `<div class="${cls||''}"><div class="row"><div class="lc"><label for="${id}">${l}</label><button class="ib" data-i="${id}" data-k="${key}" aria-expanded="false" aria-label="What does ${l} do?">i</button></div><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}"><output id="${id}_o"></output></div><div class="tip" id="tip_${id}" hidden></div></div>`}
+function rowH(id,l,mn,mx,st,cls,key){return `<div class="rw ${cls||''}"><div class="row"><div class="lc"><label for="${id}">${l}</label><button class="ib" data-i="${id}" data-k="${key}" aria-expanded="false" aria-label="What does ${l} do?">i</button></div><output id="${id}_o"></output></div><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}"><div class="tip" id="tip_${id}" hidden></div></div>`}
 function buildControls(){
  const hasBg=B.channels.some(c=>c.bg);
  // Simple mode shows Brightness, Saturation, Stars and one colour swatch per channel; Advanced shows everything.
@@ -188,10 +292,11 @@ document.querySelector('aside').addEventListener('click',e=>{const b=e.target.cl
  tip.hidden=!open;b.setAttribute('aria-expanded',open)});
 $('mode').onclick=e=>{const t=e.target.closest('button');if(t)setMode(t.dataset.m)};
 setMode(MODE);
+const fill=e=>e.style.setProperty('--p',(100*(e.value-e.min)/(e.max-e.min))+'%');
 function sync(){$('undo').disabled=!hist.length&&!pending;
- for(const g of GL){const e=$('g_'+g[0]);if(e){e.value=S.g[g[0]];$('g_'+g[0]+'_o').textContent=(+S.g[g[0]]).toFixed(2)}}
+ for(const g of GL){const e=$('g_'+g[0]);if(e){e.value=S.g[g[0]];fill(e);$('g_'+g[0]+'_o').textContent=(+S.g[g[0]]).toFixed(2)}}
  S.ch.forEach((c,i)=>{$(`c${i}_color`).value=c.color;$(`c${i}_on`).checked=c.on;$('ch'+i).classList.toggle('off',!c.on);
-  for(const p of PC){$(`c${i}_${p[0]}`).value=c[p[0]];$(`c${i}_${p[0]}_o`).textContent=(+c[p[0]]).toFixed(2)}});
+  for(const p of PC){$(`c${i}_${p[0]}`).value=c[p[0]];fill($(`c${i}_${p[0]}`));$(`c${i}_${p[0]}_o`).textContent=(+c[p[0]]).toFixed(2)}});
 }
 let pending=null;const snap=()=>{if(!pending)pending=clone(S)};
 const commit=()=>{if(pending){hist.push(pending);if(hist.length>80)hist.shift();pending=null}$('undo').disabled=!hist.length};
@@ -269,11 +374,11 @@ async function selectBase(id,fromHash){
  $('st').textContent='Loading '+b.field+'…';
  if(b.telescope!==TEL){TEL=b.telescope;renderFields()}
  document.querySelectorAll('#fields button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.field===b.field));
- $('telelink').href=`telescopes/${b.telescope}.html`;$('telelink').textContent=`About the ${TELFULL[b.telescope]}, which took this →`;
+ 
  const sibs=M.bases.filter(x=>x.field===b.field&&x.telescope===b.telescope);$('baseWrap').hidden=sibs.length<2;
  $('bases').innerHTML=sibs.map(x=>`<button data-id="${x.id}" aria-pressed="${x.id===b.id}">${x.label}</button>`).join('');
  $('bnote').textContent=b.note||'';$('credit').innerHTML=esc(b.credit).replace(/(https:\/\/\S+?)(\.?)$/,'<a href="$1" target="_blank" rel="noopener">$1</a>$2');
- START=defaults(b);$('tip_colours').hidden=true;document.querySelector('[data-i=colours]').setAttribute('aria-expanded','false');S=fromHash||stored(b)||clone(START);hist=[];buildControls();sync();
+ document.querySelectorAll('#looks button').forEach(x=>x.classList.remove('on'));START=defaults(b);$('tip_colours').hidden=true;document.querySelector('[data-i=colours]').setAttribute('aria-expanded','false');S=fromHash||stored(b)||clone(START);hist=[];buildControls();sync();
  const files=[...new Set(b.channels.flatMap(c=>[c.src,c.sl,c.bg].filter(Boolean)))];
  const got=files.map(()=>0),tot=files.map(()=>0);
  try{
@@ -282,19 +387,28 @@ async function selectBase(id,fromHash){
   if(my!==loadId)return;
   const W=imgs[files.indexOf(b.channels[0].src)].width,H=imgs[files.indexOf(b.channels[0].src)].height;
   cv.width=W;cv.height=H;makeProgram(b,files);upload(imgs);imgs.forEach(im=>im.close&&im.close());
-  ready=true;$('status').hidden=true;if(!toured){toured=true;setTimeout(()=>tourShow(0),400)}$('hint').hidden=false;$('cmp').hidden=false;$('tools').hidden=false;syncDL();fit();draw();
+  ready=true;$('status').hidden=true;if(!toured){toured=true;setTimeout(()=>tourShow(0),400)}$('hint').hidden=false;$('hint').classList.remove('fade');setTimeout(()=>$('hint').classList.add('fade'),6000);$('cmp').hidden=false;$('tools').hidden=false;syncDL();fit();draw();
   history.replaceState(null,'','#'+b.id);
  }catch(e){if(my===loadId)$('st').textContent='Could not load this image: '+e.message}
 }
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('fields').onclick=e=>{const t=e.target.closest('button');if(t){const b=M.bases.find(x=>x.telescope===TEL&&x.field===t.dataset.field);selectBase(b.id)}};
 function renderFields(){document.querySelectorAll('#tels button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===TEL));
+ $('telelink').href=`telescopes/${TEL}.html`;$('telelink').innerHTML=`<span>About the telescope</span><b>${TELFULL[TEL]} →</b>`;$('telelink').closest('.strip').scrollLeft=0;
  const fs=[...new Set(M.bases.filter(b=>b.telescope===TEL).map(b=>b.field))];
  $('fields').innerHTML=fs.map(f=>{const b=M.bases.find(x=>x.telescope===TEL&&x.field===f);return `<button data-field="${esc(f)}" aria-pressed="${!!B&&B.field===f&&B.telescope===TEL}"><img src="data/thumb/${b.id}.jpg" alt="" loading="lazy"><span>${esc(f)}</span></button>`}).join('')}
 $('tels').onclick=e=>{const t=e.target.closest('button');if(t&&t.dataset.t!==TEL){TEL=t.dataset.t;renderFields()}};
 $('bases').onclick=e=>{const t=e.target.closest('button');if(t)selectBase(t.dataset.id)};
-$('looks').innerHTML=Object.keys(LOOKS).map(k=>`<button data-k="${k}">${k}</button>`).join('')+'<button data-k="?">Surprise me</button>';
-$('looks').onclick=e=>{const t=e.target.closest('button');if(!t||!B)return;setState(t.dataset.k==='?'?surprise():LOOKS[t.dataset.k]())};
+const SW={'Original':'linear-gradient(120deg,#e8584f,#58c46e 50%,#4f78e8)','Vivid':'linear-gradient(120deg,#ff2a6d,#1ee67a 50%,#2a6dff)','Gold & teal':'linear-gradient(120deg,#ffae2b,#ff6b3d 50%,#14c8ff)','Fire':'linear-gradient(120deg,#2a0600,#ff2a00 40%,#ff9a1a 70%,#ffe9b0)','Ice':'linear-gradient(120deg,#08103a,#2a50ff 40%,#5aa0ff 70%,#d8ecff)','Black & white':'linear-gradient(120deg,#000,#777 50%,#fff)','Starless':'radial-gradient(circle at 35% 45%,#d0789f,#4a2f78 55%,#0b0b1a)','?':'conic-gradient(from 30deg,#ff5a5a,#ffd25a,#5aff8c,#5adcff,#a05aff,#ff5a5a)'};
+$('looks').innerHTML=[...Object.keys(LOOKS),'?'].map(k=>`<button data-k="${k}"><i style="background:${SW[k]}"></i><span>${k==='?'?'Surprise me':k}</span></button>`).join('');
+$('looks').onclick=e=>{const t=e.target.closest('button');if(!t||!B)return;setState(t.dataset.k==='?'?surprise():LOOKS[t.dataset.k]());
+ document.querySelectorAll('#looks button').forEach(x=>x.classList.toggle('on',x===t))};
+// ---------- panel tabs ----------
+function setTab(n){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n));
+ for(const k of['look','adjust','export'])$('p_'+k).hidden=k!==n;document.querySelector('.panes').scrollTop=0}
+document.querySelector('.tabs').onclick=e=>{const t=e.target.closest('button');if(t)setTab(t.dataset.tab)};
+$('goExport').onclick=()=>{setTab('export');if(narrow())scrollTo({top:document.querySelector('aside').getBoundingClientRect().top+scrollY-innerHeight*0.5})};
+$('share2').onclick=()=>$('share').click();
 
 // ---------- compare, zoom, pan ----------
 const cmp=$('cmp');const on=v=>{showStart=v;draw()};
@@ -377,21 +491,23 @@ $('share').onclick=async()=>{if(!B)return;const url=location.href.split('#')[0]+
 // ---------- quick tour (first visit; ? button replays it) ----------
 const TOUR=[
  ['#view','Welcome to Astro Edits','This is a real image from a space telescope. Scroll or pinch to zoom, and drag to look around.'],
- ['#tels','1 · Pick an image','Choose a telescope (Roman, Webb, Hubble or Chandra, which sees X-rays and black holes), then one of its images. The link below the pictures tells you about the telescope that took it.'],
- ['#looks','2 · Try a look','One click recolours the whole picture. Press “Surprise me” for random colours.'],
- ['#glob','3 · Fine-tune','Start with three sliders. Tap the little i next to any slider to see what it does. Switch to Advanced for every control.'],
- ['#tools','Changed your mind?','Undo steps back one change (or press Ctrl+Z). Start over returns to the original. Hold “Hold to compare” to peek at the original.'],
- ['#dl','4 · Download','Choose a shape (landscape, portrait, square…) and a size, then download. “Copy share link” lets anyone open your exact edit.']];
+ ['#tels','Pick an image','Choose a telescope here (Roman, Webb, Hubble, or Chandra, which sees X-rays and black holes), then one of its images in the strip under the picture.'],
+ ['#looks','Try a look','One click recolours the whole picture. Press “Surprise me” for random colours.'],
+ ['#glob','Fine-tune','Start with three sliders. Tap the little i next to any slider to see what it does. Switch to Advanced for every control.'],
+ ['#tools','Changed your mind?','Undo steps back one change (or press Ctrl+Z). Start over returns to the original. Hold “Hold to compare” on the picture to peek at the original.'],
+ ['#dl','Download','Choose a shape and a size, then download. Share copies a link that opens your exact edit.']];
 let ti=-1,hlEl=null;const narrow=()=>matchMedia('(max-width:860px)').matches;
 function tourShow(i){if(hlEl)hlEl.classList.remove('hl');if(i<0||i>=TOUR.length){ti=-1;$('tourbg').hidden=$('tcard').hidden=true;try{localStorage.setItem('remix:toured','1')}catch(e){}return}
- ti=i;const[sel,tt,tb]=TOUR[i],el=document.querySelector(sel);hlEl=el;el.classList.add('hl');
+ ti=i;const[sel,tt,tb]=TOUR[i],el=document.querySelector(sel);const pane=el.closest('.pane');if(pane)setTab(pane.id.slice(2));hlEl=el;el.classList.add('hl');
  $('tt').textContent=tt;$('tb').textContent=tb;$('tn').textContent=`${i+1} of ${TOUR.length}`;$('tnext').textContent=i===TOUR.length-1?'Done':'Next';
  $('tourbg').hidden=$('tcard').hidden=false;const card=$('tcard'),inView=!!el.closest('#view');
- if(narrow()){if(!inView){const y=el.getBoundingClientRect().top+scrollY-innerHeight*0.58-16;scrollTo({top:Math.max(0,y)})}else scrollTo({top:0});
-  Object.assign(card.style,inView?{left:'12px',right:'auto',top:'auto',bottom:'12px'}:{left:'12px',right:'auto',top:'12px',bottom:'auto'})}
- else{if(!inView)el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect(),aw=document.querySelector('aside').getBoundingClientRect();
-  if(inView){Object.assign(card.style,{left:Math.max(12,r.left+r.width/2-160)+'px',top:Math.min(innerHeight-220,r.top+(sel==='#tools'?r.height+14:r.height/2-80))+'px',right:'auto',bottom:'auto'})}
-  else{const ch=card.offsetHeight||180;Object.assign(card.style,{left:Math.max(12,aw.left-336)+'px',top:Math.min(Math.max(12,r.top),innerHeight-ch-12)+'px',right:'auto',bottom:'auto'})}}
+ if(narrow()){if(pane){const y=el.getBoundingClientRect().top+scrollY-innerHeight*0.5-56;scrollTo({top:Math.max(0,y)})}else scrollTo({top:0});
+  Object.assign(card.style,pane?{left:'12px',right:'auto',top:'12px',bottom:'auto'}:{left:'12px',right:'auto',top:'auto',bottom:'12px'})}
+ else{const r=el.getBoundingClientRect(),cw=card.offsetWidth||320,ch=card.offsetHeight||180;let L,T;
+  if(inView){L=r.left+r.width/2-cw/2;T=r.top+r.height/2-ch/2}
+  else if(pane){L=r.left-cw-24;T=r.top}
+  else{L=r.left+r.width-cw;T=r.bottom+14}
+  Object.assign(card.style,{left:Math.min(Math.max(12,L),innerWidth-cw-12)+'px',top:Math.min(Math.max(12,T),innerHeight-ch-12)+'px',right:'auto',bottom:'auto'})}
  $('tnext').focus()}
 $('tnext').onclick=()=>tourShow(ti+1);$('tskip').onclick=()=>tourShow(-1);$('tourbg').onclick=()=>tourShow(-1);
 $('help').onclick=()=>{if(ready)tourShow(0)};
