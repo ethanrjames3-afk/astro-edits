@@ -174,11 +174,12 @@ function upload(imgs){texs.forEach(t=>gl.deleteTexture(t));texs=imgs.map((im,i)=
  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);return t})}
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 let showStart=false;
-function draw(){if(!ready||raf)return;raf=requestAnimationFrame(()=>{raf=0;const s=showStart?START:S;
+function render(s){
  for(const k of['stars','flat','sat','warm','bright','contrast'])gl.uniform1f(U[k==='flat'?'flatk':k],s.g[k]);
  for(const k of['blk','wht','mid','amt'])gl.uniform1fv(U[k],s.ch.map(c=>c[k]));
  gl.uniform3fv(U.col,s.ch.flatMap(c=>c.on?hex(c.color):[0,0,0]));
- gl.viewport(0,0,cv.width,cv.height);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)})}
+ gl.viewport(0,0,cv.width,cv.height);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+function draw(){if(!ready||raf)return;raf=requestAnimationFrame(()=>{raf=0;render(showStart?START:S)})}
 
 // ---------- loading ----------
 let loadId=0;
@@ -235,10 +236,10 @@ view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
 view.addEventListener('dblclick',()=>{if(ready)fit()});
 
 // ---------- save & share ----------
-$('save').onclick=()=>{if(!ready)return;msg('Preparing your PNG…');draw();
- requestAnimationFrame(()=>cv.toBlob(b=>{if(!b){msg('Could not create the image.');return}
+$('save').onclick=()=>{if(!ready)return;msg('Preparing your PNG…');render(S);
+ (cv.toBlob(b=>{if(!b){msg('Could not create the image.');return}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`roman-remix-${B.id}.png`;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),10000);msg(`Downloaded (${cv.width}×${cv.height} px). Please keep the credit: ${B.credit.split('.')[0]}.`)},'image/png'))};
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);msg(`Downloaded (${cv.width}×${cv.height} px). Please keep the credit: ${B.credit.split(/[;.] /)[0]}.`)},'image/png'))};
 const r3=o=>JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='number'?Math.round(v*1000)/1000:v));
 const enc=s=>btoa(unescape(encodeURIComponent(JSON.stringify(r3(s))))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
