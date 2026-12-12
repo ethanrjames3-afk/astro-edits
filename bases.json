@@ -660,6 +660,230 @@
    ],
    "credit": "Image: NASA, ESA, Hubble Heritage Team. Licence CC BY 4.0; original: https://esahubble.org/images/heic1608a/",
    "note": "The official colour image. Its red, green and blue are already mixes of several filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "chandra_sgra",
+   "telescope": "chandra",
+   "field": "Sagittarius A* black hole",
+   "label": "Chandra X-ray image (2010)",
+   "w": 3600,
+   "h": 3600,
+   "channels": [
+    {
+     "name": "Low-energy X-rays (2–3.3 keV)",
+     "src": "chandra_sgra.jpg",
+     "c": "r",
+     "sl": "chandra_sgra_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Medium X-rays (3.3–4.7 keV)",
+     "src": "chandra_sgra.jpg",
+     "c": "g",
+     "sl": "chandra_sgra_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "High-energy X-rays (4.7–8 keV)",
+     "src": "chandra_sgra.jpg",
+     "c": "b",
+     "sl": "chandra_sgra_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA/CXC/MIT/F.K. Baganoff et al. NASA material, no copyright asserted; original: https://chandra.harvard.edu/photo/2010/sgra/",
+   "note": "Chandra’s deep X-ray view of the centre of the Milky Way, about 15 arcminutes across. The red, green and blue channels are three X-ray energy bands, so you can recolour each band."
+  },
+  {
+   "id": "chandra_sgra_layers",
+   "telescope": "chandra",
+   "field": "Sagittarius A* black hole",
+   "label": "X-ray + infrared layers (2022, small)",
+   "w": 864,
+   "h": 864,
+   "channels": [
+    {
+     "name": "X-rays (Chandra)",
+     "src": "chandra_sgra_layers_0.jpg",
+     "c": "r",
+     "sl": "chandra_sgra_layers_0_sl.jpg",
+     "color": "#78aaff"
+    },
+    {
+     "name": "Near-infrared",
+     "src": "chandra_sgra_layers_1.jpg",
+     "c": "r",
+     "sl": "chandra_sgra_layers_1_sl.jpg",
+     "color": "#ffc878"
+    },
+    {
+     "name": "Mid-infrared",
+     "src": "chandra_sgra_layers_2.jpg",
+     "c": "r",
+     "sl": "chandra_sgra_layers_2_sl.jpg",
+     "color": "#ff00ba"
+    }
+   ],
+   "credit": "Image: X-ray: NASA/CXC/SAO; IR: NASA/HST/STScI. NASA material, no copyright asserted; original: https://chandra.harvard.edu/photo/2022/sgra/",
+   "note": "A close-up about 7 light years across, from NASA’s 2022 release. Each layer is a separate grey image you can colour. These layers are only 864 pixels wide, so they look soft when zoomed.",
+   "defaults": {
+    "ch": [
+     {
+      "amt": 1.0
+     },
+     {
+      "amt": 1.0
+     },
+     {
+      "amt": 1.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "chandra_cena",
+   "telescope": "chandra",
+   "field": "Centaurus A",
+   "label": "Chandra X-ray image",
+   "w": 3000,
+   "h": 3000,
+   "channels": [
+    {
+     "name": "Low-energy X-rays (0.5–1 keV)",
+     "src": "chandra_cena.jpg",
+     "c": "r",
+     "sl": "chandra_cena_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Medium X-rays (1–1.5 keV)",
+     "src": "chandra_cena.jpg",
+     "c": "g",
+     "sl": "chandra_cena_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "High-energy X-rays (1.5–2 keV)",
+     "src": "chandra_cena.jpg",
+     "c": "b",
+     "sl": "chandra_cena_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA/CXC/CfA/R.Kraft et al. NASA material, no copyright asserted; original: https://chandra.harvard.edu/photo/2008/cena/",
+   "note": "Chandra’s deep X-ray image of Centaurus A. The red, green and blue channels are three X-ray energy bands, so you can recolour each band."
+  },
+  {
+   "id": "chandra_perseus",
+   "telescope": "chandra",
+   "field": "Perseus Cluster",
+   "label": "Chandra X-ray image",
+   "w": 4000,
+   "h": 3671,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "chandra_perseus.jpg",
+     "c": "r",
+     "sl": "chandra_perseus_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "chandra_perseus.jpg",
+     "c": "g",
+     "sl": "chandra_perseus_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "chandra_perseus.jpg",
+     "c": "b",
+     "sl": "chandra_perseus_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA/CXC/GSFC/S.A.Walker et al. NASA material, no copyright asserted; original: https://chandra.harvard.edu/photo/2017/perseus/",
+   "note": "Chandra’s X-ray image of the hot gas in the Perseus galaxy cluster, processed by the science team to sharpen edges so that subtle structure stands out."
+  },
+  {
+   "id": "chandra_crab",
+   "telescope": "chandra",
+   "field": "Crab Nebula",
+   "label": "Chandra release image",
+   "w": 3600,
+   "h": 2338,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "chandra_crab.jpg",
+     "c": "r",
+     "sl": "chandra_crab_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "chandra_crab.jpg",
+     "c": "g",
+     "sl": "chandra_crab_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "chandra_crab.jpg",
+     "c": "b",
+     "sl": "chandra_crab_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: X-ray: NASA/CXC/SAO; Optical: NASA/STScI; Infrared: NASA-JPL-Caltech. NASA material, no copyright asserted; original: https://chandra.harvard.edu/photo/2018/crab/",
+   "note": "NASA’s colour composite: Chandra X-rays (blue and white), Hubble optical (purple) and Spitzer infrared (pink)."
+  },
+  {
+   "id": "chandra_crab_layers",
+   "telescope": "chandra",
+   "field": "Crab Nebula",
+   "label": "X-ray, optical and infrared layers",
+   "w": 3600,
+   "h": 2338,
+   "channels": [
+    {
+     "name": "X-rays (Chandra)",
+     "src": "chandra_crab_layers_0.jpg",
+     "c": "r",
+     "sl": "chandra_crab_layers_0_sl.jpg",
+     "color": "#4f8dff"
+    },
+    {
+     "name": "Optical (Hubble)",
+     "src": "chandra_crab_layers_1.jpg",
+     "c": "r",
+     "sl": "chandra_crab_layers_1_sl.jpg",
+     "color": "#b497ff"
+    },
+    {
+     "name": "Infrared (Spitzer)",
+     "src": "chandra_crab_layers_2.jpg",
+     "c": "r",
+     "sl": "chandra_crab_layers_2_sl.jpg",
+     "color": "#ff09b4"
+    }
+   ],
+   "credit": "Image: X-ray: NASA/CXC/SAO; Optical: NASA/STScI; Infrared: NASA-JPL-Caltech. NASA material, no copyright asserted; original: https://chandra.harvard.edu/photo/2018/crab/",
+   "note": "The three layers NASA combined, each as a separate grey image you can colour: Chandra X-rays, Hubble visible light and Spitzer infrared.",
+   "defaults": {
+    "ch": [
+     {
+      "amt": 0.7
+     },
+     {
+      "amt": 0.7
+     },
+     {
+      "amt": 0.7
+     }
+    ]
+   }
   }
  ]
 }

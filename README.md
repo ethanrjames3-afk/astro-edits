@@ -1,6 +1,6 @@
 # Astro Edits
 
-Live at https://astroedits.com. Pick a famous image from the Roman, Webb or Hubble space telescopes, recolour it with simple sliders, and download your own version.
+Live at https://astroedits.com. Pick a famous image from the Roman, Webb, Hubble or Chandra space telescopes, recolour it with simple sliders, and download your own version.
 Everything runs in the browser (WebGL); nothing is uploaded.
 
 ## Starting points
@@ -32,13 +32,27 @@ and listed in `bases.json`. The site serves copies resized to 4000 px and 2048 p
 | Hubble | Sombrero Galaxy (opo0328a) | NASA/ESA and The Hubble Heritage Team (STScI/AURA) |
 | Hubble | Bubble Nebula (heic1608a) | NASA, ESA, Hubble Heritage Team |
 
+### Chandra
+Five fields from NASA's Chandra X-ray Observatory photo album (chandra.harvard.edu/photo). The Chandra X-ray Center asserts no
+copyright on NASA material; only images whose credits are all NASA are used. Two starting points (Sagittarius A* 2022 and the
+Crab Nebula) are built from the separate X-ray / infrared / optical layer images on the release pages; each layer is stored as grey
+with its release colour as the default. The 2022 Sagittarius A* layers are only 864 px.
+
+| Image | Release | Credit |
+|---|---|---|
+| Sagittarius A* (deep X-ray) | 2010/sgra | NASA/CXC/MIT/F.K. Baganoff et al. |
+| Sagittarius A* (X-ray + infrared layers) | 2022/sgra | X-ray: NASA/CXC/SAO; IR: NASA/HST/STScI |
+| Centaurus A | 2008/cena | NASA/CXC/CfA/R.Kraft et al. |
+| Perseus Cluster | 2017/perseus | NASA/CXC/GSFC/S.A.Walker et al. |
+| Crab Nebula (and its layers) | 2018/crab | X-ray: NASA/CXC/SAO; Optical: NASA/STScI; Infrared: NASA-JPL-Caltech |
+
 ## Telescope pages
-`telescopes/roman.html`, `webb.html` and `hubble.html` explain each telescope and how its images were made, with sources at the bottom.
+`telescopes/roman.html`, `webb.html`, `hubble.html` and `chandra.html` explain each telescope and how its images were made, with sources at the bottom.
 
 ## Your edits
 Edits you make are artistic versions of these images. Please say so when you share them, and keep the image credit.
 
-An independent, unofficial hobby project; not affiliated with or endorsed by NASA, ESA, CSA or STScI.
+An independent, unofficial hobby project; not affiliated with or endorsed by NASA, ESA, CSA, STScI or the Chandra X-ray Center.
 
 ## Adding an image
 Each starting point is an entry in `bases.json`: a list of channels (image file, colour component, optional star-reduced copy,
