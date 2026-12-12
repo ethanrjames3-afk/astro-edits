@@ -30,7 +30,8 @@
     }
    ],
    "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/carina-nebula-complex/",
-   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter."
+   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter.",
+   "telescope": "roman"
   },
   {
    "id": "nasa_lmc",
@@ -62,7 +63,8 @@
     }
    ],
    "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/large-magellanic-cloud/",
-   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter."
+   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter.",
+   "telescope": "roman"
   },
   {
    "id": "nasa_orion",
@@ -94,7 +96,8 @@
     }
    ],
    "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/orion-nebula/",
-   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter."
+   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter.",
+   "telescope": "roman"
   },
   {
    "id": "nasa_fornax",
@@ -126,7 +129,8 @@
     }
    ],
    "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/fornax-a/",
-   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter."
+   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter.",
+   "telescope": "roman"
   },
   {
    "id": "nasa_abell3128",
@@ -158,7 +162,8 @@
     }
    ],
    "credit": "Image: NASA, Caltech/IPAC, STScI; image processing credits on the official release page: https://science.nasa.gov/asset/roman/abell-3128/",
-   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter."
+   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter.",
+   "telescope": "roman"
   },
   {
    "id": "nasa_galcenter",
@@ -190,7 +195,8 @@
     }
    ],
    "credit": "Image: NASA, STScI, Caltech/IPAC; image processing credits on the official release page: https://science.nasa.gov/asset/roman/galactic-center/",
-   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter."
+   "note": "The official colour image. Its red, green and blue are already mixes of several Roman filters, so the channels are named by colour, not filter.",
+   "telescope": "roman"
   },
   {
    "id": "carina_filters",
@@ -256,7 +262,404 @@
       "amt": 0.8
      }
     ]
-   }
+   },
+   "telescope": "roman"
+  },
+  {
+   "id": "webb_weic2216b",
+   "telescope": "webb",
+   "field": "Pillars of Creation",
+   "label": "Official release image",
+   "w": 2309,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "webb_weic2216b.jpg",
+     "c": "r",
+     "sl": "webb_weic2216b_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "webb_weic2216b.jpg",
+     "c": "g",
+     "sl": "webb_weic2216b_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "webb_weic2216b.jpg",
+     "c": "b",
+     "sl": "webb_weic2216b_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI). Licence CC BY 4.0; original: https://esawebb.org/images/weic2216b/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "webb_weic2205a",
+   "telescope": "webb",
+   "field": "Cosmic Cliffs (Carina)",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 2317,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "webb_weic2205a.jpg",
+     "c": "r",
+     "sl": "webb_weic2205a_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "webb_weic2205a.jpg",
+     "c": "g",
+     "sl": "webb_weic2205a_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "webb_weic2205a.jpg",
+     "c": "b",
+     "sl": "webb_weic2205a_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, ESA, CSA, and STScI. Licence CC BY 4.0; original: https://esawebb.org/images/weic2205a/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "webb_weic2208a",
+   "telescope": "webb",
+   "field": "Stephan's Quintet",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 3835,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "webb_weic2208a.jpg",
+     "c": "r",
+     "sl": "webb_weic2208a_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "webb_weic2208a.jpg",
+     "c": "g",
+     "sl": "webb_weic2208a_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "webb_weic2208a.jpg",
+     "c": "b",
+     "sl": "webb_weic2208a_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, ESA, CSA, and STScI. Licence CC BY 4.0; original: https://esawebb.org/images/weic2208a/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "webb_weic2209a",
+   "telescope": "webb",
+   "field": "Webb's First Deep Field",
+   "label": "Official release image",
+   "w": 3920,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "webb_weic2209a.jpg",
+     "c": "r",
+     "sl": "webb_weic2209a_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "webb_weic2209a.jpg",
+     "c": "g",
+     "sl": "webb_weic2209a_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "webb_weic2209a.jpg",
+     "c": "b",
+     "sl": "webb_weic2209a_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, ESA, CSA, and STScI. Licence CC BY 4.0; original: https://esawebb.org/images/weic2209a/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "webb_weic2211a",
+   "telescope": "webb",
+   "field": "Cartwheel Galaxy",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 3682,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "webb_weic2211a.jpg",
+     "c": "r",
+     "sl": "webb_weic2211a_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "webb_weic2211a.jpg",
+     "c": "g",
+     "sl": "webb_weic2211a_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "webb_weic2211a.jpg",
+     "c": "b",
+     "sl": "webb_weic2211a_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, ESA, CSA, STScI. Licence CC BY 4.0; original: https://esawebb.org/images/weic2211a/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "webb_weic2316a",
+   "telescope": "webb",
+   "field": "Rho Ophiuchi",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 3746,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "webb_weic2316a.jpg",
+     "c": "r",
+     "sl": "webb_weic2316a_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "webb_weic2316a.jpg",
+     "c": "g",
+     "sl": "webb_weic2316a_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "webb_weic2316a.jpg",
+     "c": "b",
+     "sl": "webb_weic2316a_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, ESA, CSA, STScI, K. Pontoppidan (STScI), A. Pagan (STScI). Licence CC BY 4.0; original: https://esawebb.org/images/weic2316a/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "hubble_heic1501a",
+   "telescope": "hubble",
+   "field": "Pillars of Creation",
+   "label": "Official release image",
+   "w": 3835,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "hubble_heic1501a.jpg",
+     "c": "r",
+     "sl": "hubble_heic1501a_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "hubble_heic1501a.jpg",
+     "c": "g",
+     "sl": "hubble_heic1501a_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "hubble_heic1501a.jpg",
+     "c": "b",
+     "sl": "hubble_heic1501a_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, ESA/Hubble and the Hubble Heritage Team. Licence CC BY 4.0; original: https://esahubble.org/images/heic1501a/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "hubble_heic1509a",
+   "telescope": "hubble",
+   "field": "Westerlund 2",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 2997,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "hubble_heic1509a.jpg",
+     "c": "r",
+     "sl": "hubble_heic1509a_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "hubble_heic1509a.jpg",
+     "c": "g",
+     "sl": "hubble_heic1509a_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "hubble_heic1509a.jpg",
+     "c": "b",
+     "sl": "hubble_heic1509a_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, ESA, the Hubble Heritage Team (STScI/AURA), A. Nota (ESA/STScI), and the Westerlund 2 Science Team. Licence CC BY 4.0; original: https://esahubble.org/images/heic1509a/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "hubble_heic0406a",
+   "telescope": "hubble",
+   "field": "Hubble Ultra Deep Field",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 4000,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "hubble_heic0406a.jpg",
+     "c": "r",
+     "sl": "hubble_heic0406a_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "hubble_heic0406a.jpg",
+     "c": "g",
+     "sl": "hubble_heic0406a_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "hubble_heic0406a.jpg",
+     "c": "b",
+     "sl": "hubble_heic0406a_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team. Licence CC BY 4.0; original: https://esahubble.org/images/heic0406a/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "hubble_heic0506a",
+   "telescope": "hubble",
+   "field": "Whirlpool Galaxy (M51)",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 2776,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "hubble_heic0506a.jpg",
+     "c": "r",
+     "sl": "hubble_heic0506a_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "hubble_heic0506a.jpg",
+     "c": "g",
+     "sl": "hubble_heic0506a_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "hubble_heic0506a.jpg",
+     "c": "b",
+     "sl": "hubble_heic0506a_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA). Licence CC BY 4.0; original: https://esahubble.org/images/heic0506a/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "hubble_opo0328a",
+   "telescope": "hubble",
+   "field": "Sombrero Galaxy (M104)",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 2242,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "hubble_opo0328a.jpg",
+     "c": "r",
+     "sl": "hubble_opo0328a_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "hubble_opo0328a.jpg",
+     "c": "g",
+     "sl": "hubble_opo0328a_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "hubble_opo0328a.jpg",
+     "c": "b",
+     "sl": "hubble_opo0328a_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA/ESA and The Hubble Heritage Team (STScI/AURA). Licence CC BY 4.0; original: https://esahubble.org/images/opo0328a/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several filters, so the channels are named by colour, not filter."
+  },
+  {
+   "id": "hubble_heic1608a",
+   "telescope": "hubble",
+   "field": "Bubble Nebula",
+   "label": "Official release image",
+   "w": 4000,
+   "h": 3799,
+   "channels": [
+    {
+     "name": "Release red",
+     "src": "hubble_heic1608a.jpg",
+     "c": "r",
+     "sl": "hubble_heic1608a_sl.jpg",
+     "color": "#ff0000"
+    },
+    {
+     "name": "Release green",
+     "src": "hubble_heic1608a.jpg",
+     "c": "g",
+     "sl": "hubble_heic1608a_sl.jpg",
+     "color": "#00ff00"
+    },
+    {
+     "name": "Release blue",
+     "src": "hubble_heic1608a.jpg",
+     "c": "b",
+     "sl": "hubble_heic1608a_sl.jpg",
+     "color": "#0000ff"
+    }
+   ],
+   "credit": "Image: NASA, ESA, Hubble Heritage Team. Licence CC BY 4.0; original: https://esahubble.org/images/heic1608a/",
+   "note": "The official colour image. Its red, green and blue are already mixes of several filters, so the channels are named by colour, not filter."
   }
  ]
 }

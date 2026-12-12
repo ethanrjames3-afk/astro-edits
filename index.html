@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Roman Remix: recolour Roman telescope images</title>
-<meta name="description" content="Pick a Roman Space Telescope image, recolour it with simple sliders, and download your own version. Runs in your browser; nothing is uploaded.">
+<title>Astro Edits: recolour Roman, Webb and Hubble space telescope images</title>
+<meta name="description" content="Pick a famous image from the Roman, Webb or Hubble space telescopes, recolour it with simple sliders, and download your own version. Runs in your browser; nothing is uploaded.">
 <style>
 :root{color-scheme:dark;--bg:#07080d;--panel:#10121b;--line:#262a3b;--ink:#eceef6;--mute:#9da3b9;--acc:#ffb54d}
 *{box-sizing:border-box;min-width:0}
@@ -27,6 +27,7 @@ aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;
 h1{font-size:21px;margin:0 0 2px;letter-spacing:.2px}
 .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
 h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:20px 0 8px;font-weight:600}
+.tels{margin-bottom:8px}.tels button{min-height:32px}
 .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .fields button{padding:0;min-height:0;border-radius:8px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#000;border:2px solid transparent}
 .fields button img{width:100%;height:100%;object-fit:cover;display:block}
@@ -87,20 +88,21 @@ h2 .ib{margin-left:6px;vertical-align:-3px;text-transform:none}
 <body>
 <main>
 <div id="view"><canvas id="cv"></canvas>
- <div id="status"><div><b>Roman Remix</b><span id="st">Loading…</span><div class="bar"><i id="pb"></i></div></div></div>
+ <div id="status"><div><b>Astro Edits</b><span id="st">Loading…</span><div class="bar"><i id="pb"></i></div></div></div>
  <div id="hint" hidden>Scroll or pinch to zoom · drag to move · double-click to fit</div>
  <div id="tools" hidden><button id="undo" title="Undo your last change (Ctrl+Z)" disabled>↶ Undo</button><button id="reset" title="Go back to the starting image">Start over</button></div>
  <div id="frame" hidden></div>
  <button id="cmp" hidden title="Hold to see the starting image">Hold to compare</button>
 </div>
 <aside>
- <div class="hrow"><h1>Roman Remix</h1><button class="ib" id="help" aria-label="Show the quick tour" title="Quick tour">?</button></div>
- <p class="sub">Pick an image from NASA's <a href="telescopes/roman.html">Roman Space Telescope</a>, recolour it, and download your own version. Everything runs in your browser.</p>
+ <div class="hrow"><h1>Astro Edits</h1><button class="ib" id="help" aria-label="Show the quick tour" title="Quick tour">?</button></div>
+ <p class="sub">Pick a real image from a space telescope, recolour it, and download your own version. Everything runs in your browser.</p>
  <h2>1 · Pick an image</h2>
+ <div class="seg tels" id="tels" role="group" aria-label="Telescope"></div>
  <div class="fields" id="fields"></div>
  <div id="baseWrap"><h2>Starting point</h2><div class="seg" id="bases"></div></div>
  <p class="note" id="bnote"></p>
- <p class="note"><a href="telescopes/roman.html" id="telelink">About the telescope that took this →</a></p>
+ <p class="note"><a href="telescopes/roman.html" id="telelink">About the Roman Space Telescope, which took this →</a></p>
  <h2>2 · Pick a look</h2>
  <div class="seg" id="looks"></div>
  <div class="fthead"><h2>3 · Fine-tune</h2><div class="seg mode" id="mode" role="group" aria-label="How many controls"><button data-m="simple">Simple</button><button data-m="adv">Advanced</button></div></div>
@@ -117,7 +119,7 @@ h2 .ib{margin-left:6px;vertical-align:-3px;text-transform:none}
  <div id="msg" role="status"></div>
  <p class="note" id="credit"></p>
  <details><summary>About this site</summary>
-  <p class="note">An independent, unofficial hobby project; not affiliated with or endorsed by NASA or STScI. The NASA release images are used under NASA's media guidelines. Your edits are your own artistic versions of these images, so please say so when you share them and keep the image credit.</p>
+  <p class="note">An independent, unofficial hobby project; not affiliated with or endorsed by NASA, ESA, CSA or STScI. Roman images are NASA releases, used under NASA's media guidelines. Webb and Hubble images come from ESA/Webb and ESA/Hubble under the CC BY 4.0 licence; each image's credit is shown under the controls. Learn about each telescope: <a href="telescopes/roman.html">Roman</a>, <a href="telescopes/webb.html">Webb</a>, <a href="telescopes/hubble.html">Hubble</a>. Your edits are your own artistic versions of these images, so please say so when you share them and keep the image credit.</p>
   <p class="note">The “Roman filters” starting point was assembled for this site from the archive's quick-look preview images. It is edited (tiles matched, rotated, cropped) and is lower quality than the full science data.</p>
  </details>
 </aside>
@@ -128,7 +130,8 @@ h2 .ib{margin-left:6px;vertical-align:-3px;text-transform:none}
 const $=id=>document.getElementById(id);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const msg=t=>$('msg').textContent=t;
-let M,B,S,START,hist=[];
+let M,B,S,START,hist=[],TEL='roman';
+const TELS={roman:'Roman',webb:'Webb',hubble:'Hubble'},TELFULL={roman:'Roman Space Telescope',webb:'James Webb Space Telescope',hubble:'Hubble Space Telescope'};
 const GL=[['stars','Stars',0,1.5,0.01],['flat','Even out sky',0,1.5,0.01],['sat','Saturation',0,3,0.01],['warm','Warmth',-0.6,0.6,0.01],['bright','Brightness',0.3,3,0.01],['contrast','Contrast',0.5,2.5,0.01]];
 const PC=[['blk','Black',0,0.6,0.005],['wht','White',0.2,1.5,0.005],['mid','Midtones',0.3,3,0.01],['amt','Strength',0,2.5,0.01]];
 
@@ -261,8 +264,10 @@ async function selectBase(id,fromHash){
  const b=M.bases.find(x=>x.id===id)||M.bases[0],my=++loadId;
  B=b;ready=false;$('status').hidden=false;$('hint').hidden=true;$('cmp').hidden=true;$('tools').hidden=true;$('pb').style.width='0';
  $('st').textContent='Loading '+b.field+'…';
+ if(b.telescope!==TEL){TEL=b.telescope;renderFields()}
  document.querySelectorAll('#fields button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.field===b.field));
- const sibs=M.bases.filter(x=>x.field===b.field);$('baseWrap').hidden=sibs.length<2;
+ $('telelink').href=`telescopes/${b.telescope}.html`;$('telelink').textContent=`About the ${TELFULL[b.telescope]}, which took this →`;
+ const sibs=M.bases.filter(x=>x.field===b.field&&x.telescope===b.telescope);$('baseWrap').hidden=sibs.length<2;
  $('bases').innerHTML=sibs.map(x=>`<button data-id="${x.id}" aria-pressed="${x.id===b.id}">${x.label}</button>`).join('');
  $('bnote').textContent=b.note||'';$('credit').innerHTML=esc(b.credit).replace(/(https:\/\/\S+?)(\.?)$/,'<a href="$1" target="_blank" rel="noopener">$1</a>$2');
  START=defaults(b);$('tip_colours').hidden=true;document.querySelector('[data-i=colours]').setAttribute('aria-expanded','false');S=fromHash||stored(b)||clone(START);hist=[];buildControls();sync();
@@ -279,7 +284,11 @@ async function selectBase(id,fromHash){
  }catch(e){if(my===loadId)$('st').textContent='Could not load this image: '+e.message}
 }
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('fields').onclick=e=>{const t=e.target.closest('button');if(t){const b=M.bases.find(x=>x.field===t.dataset.field);selectBase(b.id)}};
+$('fields').onclick=e=>{const t=e.target.closest('button');if(t){const b=M.bases.find(x=>x.telescope===TEL&&x.field===t.dataset.field);selectBase(b.id)}};
+function renderFields(){document.querySelectorAll('#tels button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===TEL));
+ const fs=[...new Set(M.bases.filter(b=>b.telescope===TEL).map(b=>b.field))];
+ $('fields').innerHTML=fs.map(f=>{const b=M.bases.find(x=>x.telescope===TEL&&x.field===f);return `<button data-field="${esc(f)}" aria-pressed="${!!B&&B.field===f&&B.telescope===TEL}"><img src="data/thumb/${b.id}.jpg" alt="" loading="lazy"><span>${esc(f)}</span></button>`}).join('')}
+$('tels').onclick=e=>{const t=e.target.closest('button');if(t&&t.dataset.t!==TEL){TEL=t.dataset.t;renderFields()}};
 $('bases').onclick=e=>{const t=e.target.closest('button');if(t)selectBase(t.dataset.id)};
 $('looks').innerHTML=Object.keys(LOOKS).map(k=>`<button data-k="${k}">${k}</button>`).join('')+'<button data-k="?">Surprise me</button>';
 $('looks').onclick=e=>{const t=e.target.closest('button');if(!t||!B)return;setState(t.dataset.k==='?'?surprise():LOOKS[t.dataset.k]())};
@@ -329,7 +338,7 @@ $('save').onclick=()=>{if(!ready)return;render(S);
  const g=o.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(cv,c.x,c.y,c.w,c.h,0,0,w,h);
  const png=DL.fmt==='png';msg('Preparing your image…');
  o.toBlob(b=>{if(!b){msg('Could not create the image.');return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`roman-remix-${B.id}-${w}x${h}.${png?'png':'jpg'}`;document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`astro-edits-${B.id}-${w}x${h}.${png?'png':'jpg'}`;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),10000);msg(`Downloaded ${w} × ${h} px (${(b.size/1048576).toFixed(1)} MB). Please keep the credit: ${B.credit.split(/[;.] /)[0]}.`)},png?'image/png':'image/jpeg',0.95)};
 const r3=o=>JSON.parse(JSON.stringify(o,(k,v)=>typeof v==='number'?Math.round(v*1000)/1000:v));
 const enc=s=>btoa(unescape(encodeURIComponent(JSON.stringify(r3(s))))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -339,8 +348,8 @@ $('share').onclick=async()=>{if(!B)return;const url=location.href.split('#')[0]+
 
 // ---------- quick tour (first visit; ? button replays it) ----------
 const TOUR=[
- ['#view','Welcome to Roman Remix','This is a real image from NASA\'s Roman Space Telescope. Scroll or pinch to zoom, and drag to look around.'],
- ['#fields','1 · Pick an image','Choose one of six places in space. Carina also has a “Roman filters” version built from the telescope\'s separate filters.'],
+ ['#view','Welcome to Astro Edits','This is a real image from a space telescope. Scroll or pinch to zoom, and drag to look around.'],
+ ['#tels','1 · Pick an image','Choose a telescope (Roman, Webb or Hubble), then one of its images. The link below the pictures tells you about the telescope that took it.'],
  ['#looks','2 · Try a look','One click recolours the whole picture. Press “Surprise me” for random colours.'],
  ['#glob','3 · Fine-tune','Start with three sliders. Tap the little i next to any slider to see what it does. Switch to Advanced for every control.'],
  ['#tools','Changed your mind?','Undo steps back one change (or press Ctrl+Z). Start over returns to the original. Hold “Hold to compare” to peek at the original.'],
@@ -365,11 +374,14 @@ let toured=false;try{toured=!!localStorage.getItem('remix:toured')}catch(e){}
 (async()=>{
  if(!gl){$('st').textContent='This browser has WebGL turned off, so the editor cannot run.';return}
  try{M=await (await fetch('bases.json')).json()}catch(e){$('st').textContent='Could not load the image list.';return}
- const fields=[...new Set(M.bases.map(b=>b.field))];
- $('fields').innerHTML=fields.map(f=>{const b=M.bases.find(x=>x.field===f);return `<button data-field="${esc(f)}" aria-pressed="false"><img src="data/thumb/${b.id}.jpg" alt="" loading="lazy"><span>${esc(f)}</span></button>`}).join('');
- let id=M.bases[0].id,st=null;const h=decodeURIComponent(location.hash.slice(1));
- if(h){const [i,t]=h.split('~');if(M.bases.some(b=>b.id===i)){id=i;if(t)try{const s=dec(t);if(s.ch&&s.ch.length===M.bases.find(b=>b.id===i).channels.length)st=s}catch(e){}}}
- selectBase(id,st);
+ M.bases.forEach(b=>b.telescope=b.telescope||'roman');
+ $('tels').innerHTML=Object.keys(TELS).filter(k=>M.bases.some(b=>b.telescope===k)).map(k=>`<button data-t="${k}">${TELS[k]}</button>`).join('');
+ const fromHash=()=>{let id=null,st=null;const h=decodeURIComponent(location.hash.slice(1));
+  if(h){const [i,t]=h.split('~');if(M.bases.some(b=>b.id===i)){id=i;if(t)try{const s=dec(t);if(s.ch&&s.ch.length===M.bases.find(b=>b.id===i).channels.length)st=s}catch(e){}}}
+  return [id,st]};
+ let [id,st]=fromHash();id=id||M.bases[0].id;
+ TEL=(M.bases.find(b=>b.id===id)||M.bases[0]).telescope;renderFields();selectBase(id,st);
+ addEventListener('hashchange',()=>{const [i,s]=fromHash();if(i&&(i!==B.id||s))selectBase(i,s)});
 })();
 }
 </script>
