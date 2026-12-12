@@ -20,6 +20,9 @@ canvas{position:absolute;left:0;top:0;transform-origin:0 0}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .15s}
 #hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#cfd3e2;background:#000a;padding:4px 10px;border-radius:6px;pointer-events:none}
 #cmp{position:absolute;right:12px;bottom:10px}
+#tools{position:absolute;left:12px;top:12px;display:flex;gap:6px}
+#tools button,#cmp{background:#0b0d14e6;backdrop-filter:blur(4px)}
+#tools button:disabled{opacity:.45;cursor:default;border-color:var(--line)}
 aside{background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:16px 16px 32px}
 h1{font-size:21px;margin:0 0 2px;letter-spacing:.2px}
 .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
@@ -50,6 +53,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 .note{font-size:12px;color:var(--mute);margin:8px 0 0}
 .note a{color:#c9d2ff}
 details{margin-top:6px}summary{cursor:pointer;color:var(--mute);font-size:13px}
+.fthead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:20px}
+.fthead h2{margin:0}
+.mode button{min-height:30px;font-size:13px;padding:0 10px}
+#chans{margin-top:10px}
+aside.simple .adv{display:none}
+aside:not(.simple) .simple-only{display:none}
+aside.simple #chans{display:flex;flex-wrap:wrap;gap:6px;margin-top:0}
+aside.simple .ch{border:1px solid var(--line);padding:4px 10px 4px 4px;margin:0;border-radius:20px}
+aside.simple .chh{margin:0}
+aside.simple .chh strong{font-size:13px;font-weight:500}
 @media(max-width:860px){#hint{display:none}main{grid-template-columns:1fr;height:auto}#view{height:58vh;position:sticky;top:0;z-index:2}aside{border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
@@ -58,6 +71,7 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mute);font-size:13px}
 <div id="view"><canvas id="cv"></canvas>
  <div id="status"><div><b>Roman Remix</b><span id="st">Loading…</span><div class="bar"><i id="pb"></i></div></div></div>
  <div id="hint" hidden>Scroll or pinch to zoom · drag to move · double-click to fit</div>
+ <div id="tools" hidden><button id="undo" title="Undo your last change (Ctrl+Z)" disabled>↶ Undo</button><button id="reset" title="Go back to the starting image">Start over</button></div>
  <button id="cmp" hidden title="Hold to see the starting image">Hold to compare</button>
 </div>
 <aside>
@@ -69,11 +83,13 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--mute);font-size:13px}
  <p class="note" id="bnote"></p>
  <h2>2 · Pick a look</h2>
  <div class="seg" id="looks"></div>
- <h2>3 · Fine-tune</h2>
+ <div class="fthead"><h2>3 · Fine-tune</h2><div class="seg mode" id="mode" role="group" aria-label="How many controls"><button data-m="simple">Simple</button><button data-m="adv">Advanced</button></div></div>
  <div id="glob"></div>
- <div id="chans" style="margin-top:10px"></div>
+ <h2 class="simple-only" style="margin-top:14px">Colours</h2>
+ <div id="chans"></div>
+ <p class="note simple-only">Want black point, midtones and more? Switch to <b>Advanced</b>.</p>
  <h2>4 · Keep it</h2>
- <div class="btns"><button class="main" id="save">Download PNG</button><button id="share">Copy share link</button><button id="undo">Undo</button></div>
+ <div class="btns"><button class="main" id="save">Download PNG</button><button id="share">Copy share link</button></div>
  <div id="msg" role="status"></div>
  <p class="note" id="credit"></p>
  <details><summary>About this site</summary>
@@ -112,20 +128,28 @@ function defaults(b){const d=b.defaults||{};
   ch:b.channels.map((c,i)=>Object.assign({on:true,color:c.color,blk:0,wht:1,mid:1,amt:1},(d.ch||[])[i]||{}))}}
 
 // ---------- UI ----------
-function rowH(id,l,mn,mx,st){return `<div class="row"><label for="${id}">${l}</label><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}"><output id="${id}_o"></output></div>`}
+const SIMPLE=['bright','sat','stars'];
+function rowH(id,l,mn,mx,st,cls){return `<div class="row ${cls||''}"><label for="${id}">${l}</label><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}"><output id="${id}_o"></output></div>`}
 function buildControls(){
  const hasBg=B.channels.some(c=>c.bg);
- $('glob').innerHTML=GL.filter(g=>g[0]!=='flat'||hasBg).map(g=>rowH('g_'+g[0],g[1],g[2],g[3],g[4])).join('');
- $('chans').innerHTML=B.channels.map((c,i)=>`<div class="ch" id="ch${i}"><div class="chh"><input type="color" id="c${i}_color" aria-label="${c.name} colour"><strong>${c.name}</strong><label><input type="checkbox" id="c${i}_on"> show</label></div>`+
-  PC.map(p=>rowH(`c${i}_${p[0]}`,p[1],p[2],p[3],p[4])).join('')+'</div>').join('');
+ // Simple mode shows Brightness, Saturation, Stars and one colour swatch per channel; Advanced shows everything.
+ const gl_=GL.filter(g=>g[0]!=='flat'||hasBg).sort((a,b)=>(SIMPLE.indexOf(a[0])+1||9)-(SIMPLE.indexOf(b[0])+1||9));
+ $('glob').innerHTML=gl_.map(g=>rowH('g_'+g[0],g[1],g[2],g[3],g[4],SIMPLE.includes(g[0])?'':'adv')).join('');
+ $('chans').innerHTML=B.channels.map((c,i)=>`<div class="ch" id="ch${i}"><div class="chh"><input type="color" id="c${i}_color" aria-label="${c.name} colour"><strong>${c.name}</strong><label class="adv"><input type="checkbox" id="c${i}_on"> show</label></div>`+
+  PC.map(p=>rowH(`c${i}_${p[0]}`,p[1],p[2],p[3],p[4],'adv')).join('')+'</div>').join('');
 }
-function sync(){
+let MODE='simple';try{MODE=localStorage.getItem('remix:mode')||'simple'}catch(e){}
+function setMode(m){MODE=m;document.querySelector('aside').classList.toggle('simple',m==='simple');
+ document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));try{localStorage.setItem('remix:mode',m)}catch(e){}}
+$('mode').onclick=e=>{const t=e.target.closest('button');if(t)setMode(t.dataset.m)};
+setMode(MODE);
+function sync(){$('undo').disabled=!hist.length&&!pending;
  for(const g of GL){const e=$('g_'+g[0]);if(e){e.value=S.g[g[0]];$('g_'+g[0]+'_o').textContent=(+S.g[g[0]]).toFixed(2)}}
  S.ch.forEach((c,i)=>{$(`c${i}_color`).value=c.color;$(`c${i}_on`).checked=c.on;$('ch'+i).classList.toggle('off',!c.on);
   for(const p of PC){$(`c${i}_${p[0]}`).value=c[p[0]];$(`c${i}_${p[0]}_o`).textContent=(+c[p[0]]).toFixed(2)}});
 }
 let pending=null;const snap=()=>{if(!pending)pending=clone(S)};
-const commit=()=>{if(pending){hist.push(pending);if(hist.length>80)hist.shift();pending=null}};
+const commit=()=>{if(pending){hist.push(pending);if(hist.length>80)hist.shift();pending=null}$('undo').disabled=!hist.length};
 $('chans').parentElement.addEventListener('pointerdown',e=>{if(e.target.matches('input'))snap()});
 document.addEventListener('keydown',e=>{if(e.target.matches&&e.target.matches('aside input'))snap()});
 document.addEventListener('change',e=>{if(e.target.closest('aside')){upd(e);commit()}});
@@ -136,7 +160,10 @@ function upd(e){const id=e.target.id;let m;
  else return;
  sync();draw();store()}
 function setState(s){hist.push(clone(S));S=s;sync();draw();store()}
-$('undo').onclick=()=>{if(hist.length){S=hist.pop();sync();draw();store()}else msg('Nothing to undo')};
+function undo(){if(hist.length){S=hist.pop();sync();draw();store()}}
+$('undo').onclick=undo;
+$('reset').onclick=()=>{if(B&&JSON.stringify(S)!==JSON.stringify(START))setState(clone(START))};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!(e.target.matches&&e.target.matches('input[type=text],textarea'))){e.preventDefault();undo()}});
 function store(){try{localStorage.setItem('remix:'+B.id,JSON.stringify(S))}catch(e){}}
 function stored(b){try{const s=JSON.parse(localStorage.getItem('remix:'+b.id));if(s&&s.ch&&s.ch.length===b.channels.length)return s}catch(e){}return null}
 
@@ -189,7 +216,7 @@ async function fetchImg(url,onp){const r=await fetch(url);if(!r.ok)throw new Err
  return createImageBitmap(new Blob(parts))}
 async function selectBase(id,fromHash){
  const b=M.bases.find(x=>x.id===id)||M.bases[0],my=++loadId;
- B=b;ready=false;$('status').hidden=false;$('hint').hidden=true;$('cmp').hidden=true;$('pb').style.width='0';
+ B=b;ready=false;$('status').hidden=false;$('hint').hidden=true;$('cmp').hidden=true;$('tools').hidden=true;$('pb').style.width='0';
  $('st').textContent='Loading '+b.field+'…';
  document.querySelectorAll('#fields button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.field===b.field));
  const sibs=M.bases.filter(x=>x.field===b.field);$('baseWrap').hidden=sibs.length<2;
@@ -204,7 +231,7 @@ async function selectBase(id,fromHash){
   if(my!==loadId)return;
   const W=imgs[files.indexOf(b.channels[0].src)].width,H=imgs[files.indexOf(b.channels[0].src)].height;
   cv.width=W;cv.height=H;makeProgram(b,files);upload(imgs);imgs.forEach(im=>im.close&&im.close());
-  ready=true;$('status').hidden=true;$('hint').hidden=false;$('cmp').hidden=false;fit();draw();
+  ready=true;$('status').hidden=true;$('hint').hidden=false;$('cmp').hidden=false;$('tools').hidden=false;fit();draw();
   history.replaceState(null,'','#'+b.id);
  }catch(e){if(my===loadId)$('st').textContent='Could not load this image: '+e.message}
 }
