@@ -597,15 +597,13 @@ $('share').onclick=async()=>{if(!B)return;const url=location.href.split('#')[0]+
 
 // ---------- quick tour (first visit; ? button replays it) ----------
 const TOUR=[
- ['#view','Welcome to Astro Edits','This is a real image from a space telescope. Scroll or pinch to zoom, and drag to look around.'],
- ['#tels','Pick an image','Choose a telescope here (Roman, Webb, Hubble, Euclid, or Chandra, which sees X-rays and black holes), then one of its images in the strip under the picture.'],
- ['#looks','Try a look','One click recolours the whole picture. Press “Surprise me” for random colours.'],
- ['#glob','Fine-tune','Start with three sliders. Tap the little i next to any slider to see what it does. Switch to Advanced for every control.'],
- ['#tools','Changed your mind?','Undo steps back one change (or press Ctrl+Z). Start over returns to the original. Hold “Hold to compare” on the picture to peek at the original.'],
- ['#dl','Download','Choose a shape and a size, then download. Share copies a link that opens your exact edit.']];
+ ['#tels','Pick an image','Choose a telescope, then an image under the picture.'],
+ ['#looks','Change the colours','Click a look. For sliders and curves, open Adjust.'],
+ ['#dl','Download','Save your picture, or copy a link to share it.']];
 let ti=-1,hlEl=null;const narrow=()=>matchMedia('(max-width:860px)').matches;
-function tourShow(i){if(hlEl)hlEl.classList.remove('hl');if(i<0||i>=TOUR.length){ti=-1;$('tourbg').hidden=$('tcard').hidden=true;try{localStorage.setItem('remix:toured','1')}catch(e){}return}
- ti=i;const[sel,tt,tb]=TOUR[i],el=document.querySelector(sel);const pane=el.closest('.pane');if(pane)setTab(pane.id.slice(2));hlEl=el;el.classList.add('hl');
+function tourShow(i){if(hlEl)hlEl.classList.remove('hl');
+ if(i<0||i>=TOUR.length){ti=-1;$('tourbg').hidden=$('tcard').hidden=true;try{localStorage.setItem('remix:toured','1')}catch(e){}return}
+ ti=i;const[sel,tt,tb]=TOUR[i],el=document.querySelector(sel);const pane=el.closest('.pane');if(pane)setTab(pane.id.slice(2));hlEl=el;el.classList.add('hl');if(pane&&!narrow())el.scrollIntoView({block:'center'});
  $('tt').textContent=tt;$('tb').textContent=tb;$('tn').textContent=`${i+1} of ${TOUR.length}`;$('tnext').textContent=i===TOUR.length-1?'Done':'Next';
  $('tourbg').hidden=$('tcard').hidden=false;const card=$('tcard'),inView=!!el.closest('#view');
  if(narrow()){if(pane){const y=el.getBoundingClientRect().top+scrollY-innerHeight*0.5-56;scrollTo({top:Math.max(0,y)})}else scrollTo({top:0});
