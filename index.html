@@ -216,14 +216,14 @@ aside.simple .chh input[type=color]{width:26px;height:26px}
    <div id="glob"></div>
    <h2 style="margin-top:20px">Colours<button class="ib" data-i="colours" aria-expanded="false" aria-label="About colours">i</button></h2><div class="tip" id="tip_colours" hidden></div>
    <div id="chans"></div>
-   <div class="adv" id="curvesWrap">
+   <div id="curvesWrap">
     <h2 style="margin-top:22px">Curves<button class="ib" data-i="curves" data-k="curves" aria-expanded="false" aria-label="About curves">i</button></h2><div class="tip" id="tip_curves" hidden></div>
     <div class="cvtop"><div class="pill" id="cch" role="group" aria-label="Which curve"><button data-c="rgb">RGB</button><button data-c="r">Red</button><button data-c="g">Green</button><button data-c="b">Blue</button></div></div>
     <div class="cvbox"><canvas id="cc" tabindex="0" role="img" aria-label="Tone curve with a histogram behind it. Use [ and ] to pick a point, arrow keys to move it, + to add a point, Delete to remove it."></canvas></div>
     <div class="seg cvpre" id="cpre"><button data-p="reset">Straight</button><button data-p="s">More contrast</button><button data-p="lift">Lift shadows</button><button data-p="matte">Matte</button></div>
     <p class="note">Click the line to add a point and drag it. Drag a point off the box, or double-click it, to remove it. Behind the line is the histogram: how much of the picture sits at each brightness, from dark (left) to bright (right).</p>
    </div>
-   <p class="note simple-only">Want curves with a histogram, black point, midtones and more? Switch to <b>Advanced</b>.</p>
+   <p class="note simple-only">Want black point, midtones and more sliders? Switch to <b>Advanced</b>.</p>
   </div>
   <div class="pane" id="p_export" hidden><div id="dl">
    <h2>Download your version</h2>
@@ -411,7 +411,7 @@ const CID=[['rgb','#e6e9f5'],['r','#ff5d5d'],['g','#4fd67a'],['b','#5b8dff']],cc
 const PRESET={reset:[[0,0],[1,1]],s:[[0,0],[.25,.18],[.75,.82],[1,1]],lift:[[0,0],[.22,.34],[1,1]],matte:[[0,.07],[.5,.52],[1,1]]};
 let CH='rgb',sel=-1,HIST=null,histT=0,drag=-1,out=false;
 const cc=$('cc'),cx=cc.getContext('2d'),hc=document.createElement('canvas'),hx=hc.getContext('2d',{willReadFrequently:true});
-const curvesShown=()=>MODE!=='simple'&&!$('p_adjust').hidden;
+const curvesShown=()=>!$('p_adjust').hidden;
 function schedHist(){clearTimeout(histT);if(ready&&curvesShown())histT=setTimeout(calcHist,180)}
 // histogram of the picture before the curve: render once without it, shrink, count, render again with it
 function calcHist(){if(!ready||!curvesShown())return;const a=area(),k=Math.min(1,360/Math.max(a.w,a.h)),w=Math.max(1,Math.round(a.w*k)),h=Math.max(1,Math.round(a.h*k));
